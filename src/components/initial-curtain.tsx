@@ -1,54 +1,140 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Logo } from "@/components/brand/logo";
-import { usePerformanceMode } from "@/components/use-performance-mode";
+import { usePathname } from "next/navigation";
 
 const VISIT_KEY = "binary-studio-first-visit-seen";
+const CURTAIN_ENTER_MS = 900;
+const CURTAIN_TOTAL_MS = 1500;
+
+type CurtainStage = "blocking" | "revealing" | "hidden";
+
+function shouldUseLiteMode() {
+  const nav = navigator as Navigator & {
+    connection?: {
+      saveData?: boolean;
+      effectiveType?: string;
+    };
+    deviceMemory?: number;
+    hardwareConcurrency?: number;
+  };
+
+  const connection = nav.connection;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const saveData = Boolean(connection?.saveData);
+  const slowNetwork = connection?.effectiveType === "slow-2g" || connection?.effectiveType === "2g";
+  const lowMemory = typeof nav.deviceMemory === "number" && nav.deviceMemory <= 4;
+  const lowCpu = typeof nav.hardwareConcurrency === "number" && nav.hardwareConcurrency <= 4;
+
+  return reducedMotion || saveData || slowNetwork || lowMemory || lowCpu;
+}
 
 export function InitialCurtain() {
-  const [showCurtain, setShowCurtain] = useState(false);
-  const liteMode = usePerformanceMode();
+  const pathname = usePathname();
+  const isHomeRoute = pathname === "/";
+  const [stage, setStage] = useState<CurtainStage>(() => (isHomeRoute ? "blocking" : "hidden"));
 
   useEffect(() => {
-    const hasSeenCurtain = window.sessionStorage.getItem(VISIT_KEY) === "1";
+    const liteMode = shouldUseLiteMode();
 
-    if (hasSeenCurtain || liteMode) {
+    if (!isHomeRoute || liteMode) {
       window.sessionStorage.setItem(VISIT_KEY, "1");
-      return;
+      const hideImmediately = window.setTimeout(() => {
+        setStage("hidden");
+      }, 0);
+
+      return () => {
+        window.clearTimeout(hideImmediately);
+      };
     }
 
-    const showTimeout = window.setTimeout(() => {
-      setShowCurtain(true);
-    }, 0);
+    const revealTimeout = window.setTimeout(() => {
+      setStage("revealing");
+    }, CURTAIN_ENTER_MS);
 
-    const hideTimeout = window.setTimeout(() => {
-      setShowCurtain(false);
+    const doneTimeout = window.setTimeout(() => {
+      setStage("hidden");
       window.sessionStorage.setItem(VISIT_KEY, "1");
-    }, 360);
+    }, CURTAIN_TOTAL_MS);
 
     return () => {
-      window.clearTimeout(showTimeout);
-      window.clearTimeout(hideTimeout);
+      window.clearTimeout(revealTimeout);
+      window.clearTimeout(doneTimeout);
     };
-  }, [liteMode]);
+  }, [isHomeRoute]);
+
+  if (stage === "hidden") {
+    return null;
+  }
+
+  if (!isHomeRoute) {
+    return null;
+  }
+
+  const revealClass = stage === "revealing" ? " initial-curtain--revealing" : "";
+  const firstLineStyle = {
+    "--target-width": "22ch",
+    "--delay": "90ms",
+  } as CSSProperties;
+  const secondLineStyle = {
+    "--target-width": "20ch",
+    "--delay": "260ms",
+  } as CSSProperties;
+  const thirdLineStyle = {
+    "--target-width": "17ch",
+    "--delay": "420ms",
+  } as CSSProperties;
 
   return (
-    <AnimatePresence>
-      {showCurtain && (
-        <motion.div
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.24, ease: "easeInOut" }}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-background"
-        >
-          <div className="logo-pulse">
-            <Logo variant="full" markClassName="h-7 w-7" />
+    <div
+      className={`initial-curtain${revealClass}`}
+      role="status"
+      aria-label="Loading Binary Studio"
+      aria-live="polite"
+    >
+      <div className="initial-curtain__wash" />
+      <div className="initial-curtain__split initial-curtain__split--left">
+        <div className="initial-curtain__panel initial-curtain__panel--terminal">
+          <p className="initial-curtain__panel-label">Code Sync</p>
+          <div className="initial-curtain__terminal" aria-hidden="true">
+            <p className="initial-curtain__prompt">$ compiling home.experience.tsx</p>
+            <p className="initial-curtain__line" style={firstLineStyle}>
+              <span className="initial-curtain__code-text">{"const reveal = createPremiumReveal();"}</span>
+            </p>
+            <p className="initial-curtain__line" style={secondLineStyle}>
+              <span className="initial-curtain__code-text">{'hydrate({ perf: "stable" });'}</span>
+            </p>
+            <p className="initial-curtain__line" style={thirdLineStyle}>
+              <span className="initial-curtain__code-text">{'render("Binary Studio")'}</span>
+              <span className="initial-curtain__cursor" />
+            </p>
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
+      </div>
+
+      <div className="initial-curtain__split initial-curtain__split--right">
+        <div className="initial-curtain__panel initial-curtain__panel--skeleton" aria-hidden="true">
+          <p className="initial-curtain__panel-label">Interface Boot</p>
+          <div className="initial-curtain__skeleton-stack">
+            <div className="initial-curtain__skeleton initial-curtain__skeleton--title" />
+            <div className="initial-curtain__skeleton initial-curtain__skeleton--line" />
+            <div className="initial-curtain__skeleton initial-curtain__skeleton--line short" />
+            <div className="initial-curtain__skeleton-grid">
+              <div className="initial-curtain__skeleton initial-curtain__skeleton--card" />
+              <div className="initial-curtain__skeleton initial-curtain__skeleton--card" />
+              <div className="initial-curtain__skeleton initial-curtain__skeleton--card" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="initial-curtain__seam" />
+
+      <div className="initial-curtain__center">
+        <p className="initial-curtain__title">Binary Studio</p>
+        <p className="initial-curtain__tagline">Engineering elegant systems at speed.</p>
+      </div>
+    </div>
   );
 }

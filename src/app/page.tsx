@@ -30,6 +30,44 @@ const proofSignals = [
 
 const processFlow = ["Understand", "Architect", "Build", "Harden", "Deploy"];
 
+const founderSignals = [
+  {
+    value: "24h",
+    label: "First Technical Response",
+  },
+  {
+    value: "100%",
+    label: "Founder Oversight",
+  },
+  {
+    value: "0 handoff",
+    label: "Core Delivery Path",
+  },
+];
+
+const founderFocusCards = [
+  {
+    title: "Architecture Depth",
+    detail: "Clear, scalable technical decisions from day one.",
+    icon: WorkflowIcon,
+  },
+  {
+    title: "Performance Discipline",
+    detail: "Budgets, profiling, and measurable speed outcomes.",
+    icon: PerformanceIcon,
+  },
+  {
+    title: "Reliability Mindset",
+    detail: "Production hardening with operational confidence.",
+    icon: ShieldIcon,
+  },
+  {
+    title: "Scale Readiness",
+    detail: "Systems shaped for growth, not short-lived patches.",
+    icon: ScaleIcon,
+  },
+];
+
 const storyPillars = [
   {
     title: "Shared Engineering Craft",
@@ -95,28 +133,59 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="grid gap-6 border-t border-black/6 py-12 md:grid-cols-12 md:gap-8 md:py-20">
-        <Reveal className="surface rounded-3xl p-6 sm:p-8 md:col-span-4">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/18 bg-accent/7 px-3 py-1 text-xs text-accent">
-            <DeveloperIcon className="h-6 w-6" />
-            <span>Founder-Led Delivery</span>
-          </div>
-          <p className="font-heading text-lg tracking-tight text-primaryText">Ram Sharma</p>
-          <p className="mt-1 text-sm text-secondaryText">Full Stack Engineer & Founder</p>
+      <section className="grid items-start gap-6 border-t border-black/6 py-12 md:grid-cols-12 md:gap-8 md:py-20">
+        <Reveal className="md:col-span-5">
+          <article className="founder-profile-card rounded-3xl p-6 sm:p-8">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/18 bg-accent/7 px-3 py-1 text-xs text-accent">
+              <DeveloperIcon className="h-6 w-6" />
+              <span>Founder-Led Delivery</span>
+            </div>
+
+            <p className="font-heading text-2xl tracking-tight text-primaryText">Ram Sharma</p>
+            <p className="mt-1 text-sm text-secondaryText">Founder · Full Stack Engineer · Systems Builder</p>
+
+            <p className="mt-5 text-sm text-secondaryText sm:text-base">
+              Direct ownership from architecture to production. Every engagement is designed
+              to balance speed, engineering quality, and long-term maintainability.
+            </p>
+
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              {founderSignals.map((item) => (
+                <div key={item.label} className="founder-signal rounded-2xl p-3">
+                  <p className="font-heading text-lg leading-none tracking-tight text-primaryText">{item.value}</p>
+                  <p className="mt-1 text-[11px] uppercase tracking-[0.12em] text-secondaryText">{item.label}</p>
+                </div>
+              ))}
+            </div>
+          </article>
         </Reveal>
 
-        <Reveal delay={0.08} className="surface rounded-3xl p-6 sm:p-8 md:col-span-8">
-          <p className="text-base text-primaryText sm:text-lg">
-            Binary Studio combines focused technical leadership with scalable execution.
-            Systems are built with clear architecture, measurable performance, and long-term maintainability.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-2">
-            {processFlow.map((item) => (
-              <span key={item} className="data-chip rounded-full px-3 py-1 text-xs text-primaryText">
-                {item}
-              </span>
-            ))}
-          </div>
+        <Reveal delay={0.08} className="md:col-span-7">
+          <article className="founder-system-card rounded-3xl p-6 sm:p-8">
+            <p className="font-heading text-xs uppercase tracking-[0.18em] text-secondaryText">How founder-led execution stands out</p>
+            <p className="mt-4 text-base text-primaryText sm:text-lg">
+              Binary Studio combines focused technical leadership with structured execution.
+              The result is a delivery model that stays fast, precise, and resilient as complexity grows.
+            </p>
+
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              {founderFocusCards.map((item) => (
+                <article key={item.title} className="founder-focus-tile rounded-2xl p-4">
+                  <item.icon className="mb-3" />
+                  <p className="font-heading text-lg tracking-tight text-primaryText">{item.title}</p>
+                  <p className="mt-1.5 text-sm text-secondaryText">{item.detail}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-2">
+              {processFlow.map((item) => (
+                <span key={item} className="data-chip rounded-full px-3 py-1 text-xs text-primaryText">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </article>
         </Reveal>
       </section>
 
