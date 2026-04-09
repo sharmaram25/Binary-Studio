@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { usePerformanceMode } from "@/components/use-performance-mode";
 
 type RevealProps = {
   children: React.ReactNode;
@@ -10,13 +11,15 @@ type RevealProps = {
 
 export function Reveal({ children, delay = 0, className }: RevealProps) {
   const reduceMotion = useReducedMotion();
+  const liteMode = usePerformanceMode();
+  const staticMode = reduceMotion || liteMode;
 
   return (
     <motion.div
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
-      whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+      initial={staticMode ? { opacity: 0 } : { opacity: 0, y: 10 }}
+      whileInView={staticMode ? { opacity: 1 } : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.45, delay, ease: "easeInOut" }}
+      transition={{ duration: staticMode ? 0.18 : 0.34, delay: staticMode ? 0 : delay, ease: "easeOut" }}
       className={className}
     >
       {children}

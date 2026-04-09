@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const projects = [
   {
     title: "Luxury Jewelry E-commerce",
-    image: "/jewelry-site.png",
+    image: "/jewelry-site.webp",
     imageAlt: "Luxury jewelry e-commerce project preview",
     context: "A jewelry brand needed a premium digital storefront that blends high-end storytelling, WebGL, and conversion-focused shopping.",
     problem: "The brand required a custom luxury experience with seamless product discovery, interactive 3D elements, and a polished commerce journey across devices.",
@@ -24,7 +24,7 @@ const projects = [
   },
   {
     title: "Private University Platform",
-    image: "/example-university.png",
+    image: "/example-university.webp",
     imageAlt: "Private university platform project preview",
     context: "A private university needed a full-scale digital presence that could present the institution and its core user portals in one cohesive system.",
     problem: "The original experience needed to feel polished and fast while supporting multiple audiences across the main site, student portal, faculty portal, and admin portal.",
@@ -37,7 +37,7 @@ const projects = [
   },
   {
     title: "Creative Professional Portfolio",
-    image: "/neha-portfolio.png",
+    image: "/neha-portfolio.webp",
     imageAlt: "Neha Jindal creative portfolio project preview",
     context: "A creative professional needed a personal portfolio that reflects her craft and feels memorable from first interaction.",
     problem: "Standard portfolio templates felt generic and could not communicate her video editing identity or creative depth.",
@@ -50,7 +50,7 @@ const projects = [
   },
   {
     title: "Timeless Moments Digital Love Letter",
-    image: "/timeless-moments.png",
+    image: "/timeless-moments.webp",
     imageAlt: "Timeless Moments digital love letter project preview",
     context: "A client wanted to surprise their partner in a long-distance relationship with a deeply personal digital experience.",
     problem: "They needed more than a standard website: a lasting, emotional space to hold memories, thoughts, and hidden interactive moments.",
@@ -108,7 +108,7 @@ export default function WorkPage() {
       <div className="mt-10 space-y-5 lg:mt-14 lg:space-y-6">
         {projects.map((project, index) => (
           <Reveal key={project.title} delay={index * 0.06}>
-            <article className="surface rounded-3xl p-6 sm:p-8">
+            <article className="surface content-auto rounded-3xl p-6 sm:p-8">
               <div className="relative mb-6 overflow-hidden rounded-2xl border border-black/8 bg-white/80 p-4">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(79,70,229,0.12),transparent_45%)]" />
                 <div className="relative flex items-center justify-center">
@@ -117,6 +117,7 @@ export default function WorkPage() {
                     alt={project.imageAlt}
                     width={1588}
                     height={768}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 92vw, 1200px"
                     className="h-auto w-full rounded-xl border border-black/8 object-cover"
                     loading="lazy"
                   />

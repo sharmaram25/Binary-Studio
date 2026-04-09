@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { useState } from "react";
 import { Logo } from "@/components/brand/logo";
+import { usePerformanceMode } from "@/components/use-performance-mode";
 
 const links = [
   { href: "/", label: "The Studio" },
@@ -17,6 +18,7 @@ export function Navigation() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isDetached, setIsDetached] = useState(false);
+  const liteMode = usePerformanceMode();
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -31,11 +33,11 @@ export function Navigation() {
           y: isDetached ? 18 : 0,
           scale: isDetached ? 0.988 : 1,
         }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
+        transition={{ duration: liteMode ? 0.16 : 0.3, ease: "easeInOut" }}
         className={`pointer-events-auto mx-auto overflow-hidden transition-all duration-300 ${
           isDetached
-            ? "w-[calc(100%-1rem)] max-w-7xl rounded-2xl border border-black/8 bg-background/70 shadow-[0_16px_40px_-24px_rgba(15,23,42,0.35)] backdrop-blur-2xl"
-            : "w-full border-b border-black/6 bg-background/86 backdrop-blur-xl"
+            ? `w-[calc(100%-1rem)] max-w-7xl rounded-2xl border border-black/8 bg-background/80 shadow-[0_16px_40px_-24px_rgba(15,23,42,0.35)] ${liteMode ? "" : "backdrop-blur-2xl"}`
+            : `w-full border-b border-black/6 bg-background/90 ${liteMode ? "" : "backdrop-blur-xl"}`
         }`}
       >
         <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-3 sm:px-6 md:px-10 lg:px-16">
@@ -106,11 +108,11 @@ export function Navigation() {
           {isOpen && (
             <motion.div
               id="mobile-nav"
-              initial={{ opacity: 0, y: -8, filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -8, filter: "blur(8px)" }}
-              transition={{ duration: 0.24, ease: "easeInOut" }}
-              className="border-t border-black/5 bg-background/95 px-4 py-3 backdrop-blur-xl md:hidden"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: liteMode ? 0.12 : 0.24, ease: "easeInOut" }}
+              className={`border-t border-black/5 bg-background/95 px-4 py-3 md:hidden ${liteMode ? "" : "backdrop-blur-xl"}`}
             >
               <ul className="flex flex-col gap-1.5">
                 {links.map((link, index) => {
