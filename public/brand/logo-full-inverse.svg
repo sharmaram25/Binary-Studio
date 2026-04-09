@@ -1,0 +1,6 @@
+<svg width="280" height="64" viewBox="0 0 280 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="60" height="60" rx="16" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="22" cy="32" r="11" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="35" y="18" width="8" height="28" rx="2.6" fill="#FFFFFF"/>
+  <text x="80" y="40" fill="#FFFFFF" font-family="'Space Grotesk', Inter, sans-serif" font-size="24" font-weight="600" letter-spacing="0.2">Binary Studio</text>
+</svg>
