@@ -6,6 +6,7 @@ import { PageTransition } from "@/components/page-transition";
 import { Footer } from "@/components/footer";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { InitialCurtain } from "@/components/initial-curtain";
+import { CustomCursor } from "@/components/custom-cursor";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -59,6 +60,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-primaryText selection:bg-accent/20">
         <InitialCurtain />
+        <CustomCursor />
         <ScrollProgress />
         <div className="fixed inset-0 -z-10 opacity-[0.035] pointer-events-none bg-[radial-gradient(circle_at_20%_20%,#4F46E5_0,transparent_40%),radial-gradient(circle_at_85%_15%,#94A3B8_0,transparent_35%),radial-gradient(circle_at_50%_90%,#4F46E5_0,transparent_30%)]" />
         <div className="fixed inset-0 -z-10 pointer-events-none bg-grain" />
