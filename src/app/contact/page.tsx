@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   title: "Start a Conversation",
 };
 
+const businessEmail = "studiobinary.dev@gmail.com";
+
 const founderLinks = [
   {
     label: "LinkedIn",
@@ -77,7 +79,7 @@ export default function ContactPage() {
         <div className="mt-6 grid items-stretch gap-5 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <a
-              href="mailto:sharmaram2504@gmail.com"
+              href={`mailto:${businessEmail}`}
               className="interactive-card group relative flex h-full min-h-[16rem] flex-col justify-between overflow-hidden rounded-3xl border border-black/8 bg-white/84 p-6 sm:p-8"
             >
               <div className="absolute -right-8 -top-10 h-32 w-32 rounded-full bg-accent/12 blur-2xl transition duration-300 group-hover:bg-accent/20" />
@@ -88,7 +90,7 @@ export default function ContactPage() {
                 </div>
 
                 <h3 className="mt-6 font-heading text-2xl tracking-tight text-primaryText sm:text-3xl">
-                  sharmaram2504@gmail.com
+                  {businessEmail}
                 </h3>
 
                 <p className="mt-3 max-w-xl text-sm text-secondaryText sm:text-base">

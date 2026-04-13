@@ -29,10 +29,7 @@ export const metadata: Metadata = {
     shortcut: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
   },
-  title: {
-    default: "Binary Studio",
-    template: "%s | Binary Studio",
-  },
+  title: "Binary Studio – Creative Web Solutions",
   description:
     "Founder-led engineering studio delivering scalable, production-grade web systems.",
   keywords: [
