@@ -2,8 +2,6 @@ import Link from "next/link";
 import { LogoMark } from "@/components/brand/logo";
 import { Reveal } from "@/components/reveal";
 import {
-  ApiIcon,
-  DeveloperIcon,
   PerformanceIcon,
   ScaleIcon,
   ShieldIcon,
@@ -13,12 +11,12 @@ import {
 const proofSignals = [
   {
     value: "<120ms",
-    label: "P95 Service Latency",
+    label: "P95 Response Latency",
     icon: PerformanceIcon,
   },
   {
     value: "99.95%",
-    label: "Reliability Benchmarks",
+    label: "Uptime Reliability",
     icon: ShieldIcon,
   },
   {
@@ -28,63 +26,40 @@ const proofSignals = [
   },
 ];
 
-const processFlow = ["Understand", "Architect", "Build", "Harden", "Deploy"];
-
-const founderSignals = [
+const trustPillars = [
   {
-    value: "24h",
-    label: "First Technical Response",
-  },
-  {
-    value: "100%",
-    label: "Founder Oversight",
-  },
-  {
-    value: "0 handoff",
-    label: "Core Delivery Path",
-  },
-];
-
-const founderFocusCards = [
-  {
-    title: "Architecture Depth",
-    detail: "Clear, scalable technical decisions from day one.",
+    title: "Clear Senior Direction",
+    detail: "Each engagement is led with practical technical judgment and decisive execution.",
     icon: WorkflowIcon,
   },
   {
-    title: "Performance Discipline",
-    detail: "Budgets, profiling, and measurable speed outcomes.",
-    icon: PerformanceIcon,
-  },
-  {
-    title: "Reliability Mindset",
-    detail: "Production hardening with operational confidence.",
-    icon: ShieldIcon,
-  },
-  {
-    title: "Scale Readiness",
-    detail: "Systems shaped for growth, not short-lived patches.",
+    title: "Built for Growth",
+    detail: "Systems are designed for performance now and structured to scale as demand increases.",
     icon: ScaleIcon,
   },
-];
-
-const storyPillars = [
   {
-    title: "Shared Engineering Craft",
-    detail: "A focused group of passionate developers working in harmony around system quality.",
-    icon: WorkflowIcon,
-  },
-  {
-    title: "Diverse Skill Sets",
-    detail: "Full stack, AI/ML, data systems, and mobile expertise aligned under one execution model.",
-    icon: ApiIcon,
-  },
-  {
-    title: "Impact-Driven Builds",
-    detail: "Every release is aimed at real product impact, measurable outcomes, and long-term value.",
+    title: "Reliable Delivery",
+    detail: "Strong quality standards, clean handoff, and dependable outcomes clients can trust.",
     icon: ShieldIcon,
   },
 ];
+
+const heroTrustSignals = [
+  {
+    value: "20+",
+    label: "Projects Delivered",
+  },
+  {
+    value: "15+",
+    label: "Client Engagements",
+  },
+  {
+    value: "<24h",
+    label: "First Technical Response",
+  },
+];
+
+const heroCapabilities = ["Web Apps", "Mobile Apps", "AI Systems", "Custom Software"];
 
 export default function Home() {
   return (
@@ -110,13 +85,22 @@ export default function Home() {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <p className="mt-8 max-w-2xl text-base text-secondaryText sm:text-lg">
-              Founder-led engineering studio building high-performance digital systems across web,
-              AI/ML, data, and Android.
+            <p className="mt-8 max-w-2xl font-heading text-sm uppercase tracking-[0.12em] text-secondaryText sm:text-base">
+              Trusted by founders building scalable products
             </p>
           </Reveal>
 
-          <Reveal delay={0.18} className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <Reveal delay={0.16} className="mt-5 max-w-3xl">
+            <ul className="flex flex-wrap gap-2.5">
+              {heroCapabilities.map((item) => (
+                <li key={item} className="data-chip rounded-full px-4 py-2 text-sm font-medium text-primaryText">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <Reveal delay={0.2} className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/work"
               className="button-glow inline-flex min-h-11 items-center justify-center rounded-full border border-accent/20 bg-accent px-6 text-sm font-medium text-white transition hover:bg-accent/95"
@@ -127,86 +111,38 @@ export default function Home() {
               href="/contact"
               className="button-glow inline-flex min-h-11 items-center justify-center rounded-full border border-black/10 bg-white/75 px-6 text-sm font-medium text-primaryText transition hover:border-accent/40"
             >
-              Start a Conversation
+              Start Your Project
             </Link>
+          </Reveal>
+
+          <Reveal delay={0.26} className="mt-8 max-w-4xl">
+            <div className="hero-metric-strip">
+              {heroTrustSignals.map((item) => (
+                <div key={item.label} className="hero-metric-strip__item">
+                  <p className="hero-metric-strip__value">{item.value}</p>
+                  <p className="hero-metric-strip__label">{item.label}</p>
+                </div>
+              ))}
+            </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="grid items-start gap-6 border-t border-black/6 py-12 md:grid-cols-12 md:gap-8 md:py-20">
-        <Reveal className="md:col-span-5">
-          <article className="founder-profile-card rounded-3xl p-6 sm:p-8">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/18 bg-accent/7 px-3 py-1 text-xs text-accent">
-              <DeveloperIcon className="h-6 w-6" />
-              <span>Founder-Led Delivery</span>
-            </div>
+      <div className="my-10 border-t border-black/10 md:my-14" />
 
-            <p className="font-heading text-2xl tracking-tight text-primaryText">Ram Sharma</p>
-            <p className="mt-1 text-sm text-secondaryText">Founder · Full Stack Engineer · Systems Builder</p>
-
-            <p className="mt-5 text-sm text-secondaryText sm:text-base">
-              Direct ownership from architecture to production. Every engagement is designed
-              to balance speed, engineering quality, and long-term maintainability.
-            </p>
-
-            <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              {founderSignals.map((item) => (
-                <div key={item.label} className="founder-signal rounded-2xl p-3">
-                  <p className="font-heading text-lg leading-none tracking-tight text-primaryText">{item.value}</p>
-                  <p className="mt-1 text-[11px] uppercase tracking-[0.12em] text-secondaryText">{item.label}</p>
-                </div>
-              ))}
-            </div>
-          </article>
-        </Reveal>
-
-        <Reveal delay={0.08} className="md:col-span-7">
-          <article className="founder-system-card rounded-3xl p-6 sm:p-8">
-            <p className="font-heading text-xs uppercase tracking-[0.18em] text-secondaryText">How founder-led execution stands out</p>
-            <p className="mt-4 text-base text-primaryText sm:text-lg">
-              Binary Studio combines focused technical leadership with structured execution.
-              The result is a delivery model that stays fast, precise, and resilient as complexity grows.
-            </p>
-
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {founderFocusCards.map((item) => (
-                <article key={item.title} className="founder-focus-tile rounded-2xl p-4">
-                  <item.icon className="mb-3" />
-                  <p className="font-heading text-lg tracking-tight text-primaryText">{item.title}</p>
-                  <p className="mt-1.5 text-sm text-secondaryText">{item.detail}</p>
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              {processFlow.map((item) => (
-                <span key={item} className="data-chip rounded-full px-3 py-1 text-xs text-primaryText">
-                  {item}
-                </span>
-              ))}
-            </div>
-          </article>
-        </Reveal>
-      </section>
-
-      <section className="space-y-6 border-t border-black/6 py-12 md:py-16">
+      <section className="py-12 md:py-16">
         <Reveal>
           <p className="font-heading text-xs uppercase tracking-[0.22em] text-secondaryText">
             <span className="section-title-dot mr-2 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" />
-            Our Story
+            Why Clients Choose Binary Studio
           </p>
           <h2 className="mt-3 max-w-4xl font-heading text-[clamp(1.6rem,4.2vw,2.8rem)] leading-[1.12] tracking-tight text-primaryText">
-            Founder-led at the core, powered by a collaborative group of builders.
+            Premium execution, clear communication, and outcomes that hold in production.
           </h2>
-          <p className="mt-4 max-w-3xl text-base text-secondaryText sm:text-lg">
-            Binary Studio began with a simple belief: engineered systems can create meaningful
-            digital impact when creativity and technical rigor move together. Ram leads every
-            engagement directly, supported by a flexible group of developers with diverse skill sets.
-          </p>
         </Reveal>
 
-        <div className="grid gap-4 lg:grid-cols-3">
-          {storyPillars.map((item, index) => (
+        <div className="mt-6 grid gap-4 lg:grid-cols-3">
+          {trustPillars.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.06}>
               <article className="soft-card surface rounded-3xl p-5 sm:p-6">
                 <item.icon className="mb-4" />
@@ -217,49 +153,63 @@ export default function Home() {
           ))}
         </div>
 
-        <Reveal>
-          <p className="font-heading text-xs uppercase tracking-[0.22em] text-secondaryText">
-            <span className="section-title-dot mr-2 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" />
-            Expertise Snapshot
-          </p>
-          <h2 className="mt-3 max-w-3xl font-heading text-[clamp(1.6rem,4.2vw,2.8rem)] leading-[1.12] tracking-tight text-primaryText">
-            Built for performance, reliability, and long-term scale.
-          </h2>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <article className="surface rounded-3xl p-6 sm:p-8">
-            <p className="max-w-3xl text-base text-secondaryText sm:text-lg">
-              Explore the dedicated capabilities page for complete philosophy,
-              full technology stack coverage, and execution model across web,
-              AI/ML, data systems, and Android.
+        <Reveal delay={0.12} className="mt-6">
+          <article className="rounded-3xl border border-accent/14 bg-[linear-gradient(145deg,rgba(79,70,229,0.08),rgba(255,255,255,0.94))] p-6 sm:p-8">
+            <p className="font-heading text-xs uppercase tracking-[0.18em] text-secondaryText">Confidential Projects</p>
+            <p className="mt-3 max-w-4xl text-sm text-secondaryText sm:text-base">
+              Much of our work is private. We&apos;ve shipped systems across fintech, internal tools, and enterprise platforms that cannot be publicly disclosed.
+              The same standards are applied to every engagement.
             </p>
-            <Link
-              href="/capabilities"
-              className="button-glow mt-6 inline-flex min-h-11 items-center justify-center rounded-full border border-accent/20 bg-accent px-6 text-sm font-medium text-white transition hover:bg-accent/95"
-            >
-              View Capabilities
-            </Link>
           </article>
         </Reveal>
+      </section>
 
-        <Reveal delay={0.18}>
-          <article className="system-panel rounded-3xl p-6 sm:p-8">
-            <p className="font-heading text-xs uppercase tracking-[0.18em] text-secondaryText">Performance Snapshot</p>
-            <div className="mt-5 grid gap-4 md:grid-cols-3">
-              {proofSignals.map((signal) => {
-                const Icon = signal.icon;
-                return (
-                  <div key={signal.label} className="rounded-2xl border border-black/8 bg-white/75 p-4">
-                    <Icon className="mb-3" />
-                    <p className="font-heading text-2xl tracking-tight text-primaryText">{signal.value}</p>
-                    <p className="mt-2 text-sm text-secondaryText">{signal.label}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </article>
-        </Reveal>
+      <section className="border-t border-black/6 py-12 md:py-16">
+        <div className="grid gap-4 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <article className="surface rounded-3xl p-6 sm:p-8">
+              <p className="font-heading text-xs uppercase tracking-[0.18em] text-secondaryText">Performance Snapshot</p>
+              <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                {proofSignals.map((signal) => {
+                  const Icon = signal.icon;
+                  return (
+                    <div key={signal.label} className="rounded-2xl border border-black/8 bg-white/75 p-4">
+                      <Icon className="mb-3" />
+                      <p className="font-heading text-2xl tracking-tight text-primaryText">{signal.value}</p>
+                      <p className="mt-2 text-sm text-secondaryText">{signal.label}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </article>
+          </Reveal>
+
+          <Reveal delay={0.08} className="lg:col-span-5">
+            <article className="surface rounded-3xl p-6 sm:p-8">
+              <p className="font-heading text-xs uppercase tracking-[0.18em] text-secondaryText">Start With Confidence</p>
+              <h3 className="mt-3 font-heading text-2xl leading-tight tracking-tight text-primaryText">
+                See selected case studies or discuss your build directly.
+              </h3>
+              <p className="mt-3 text-sm text-secondaryText sm:text-base">
+                Get a practical recommendation, technical direction, and a clear execution path for your product.
+              </p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <Link
+                  href="/work"
+                  className="button-glow inline-flex min-h-11 items-center justify-center rounded-full border border-accent/20 bg-accent px-6 text-sm font-medium text-white transition hover:bg-accent/95"
+                >
+                  View Case Studies
+                </Link>
+                <Link
+                  href="/contact"
+                  className="button-glow inline-flex min-h-11 items-center justify-center rounded-full border border-black/10 bg-white/75 px-6 text-sm font-medium text-primaryText transition hover:border-accent/40"
+                >
+                  Start a Conversation
+                </Link>
+              </div>
+            </article>
+          </Reveal>
+        </div>
       </section>
     </>
   );

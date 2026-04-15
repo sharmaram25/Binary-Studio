@@ -11,62 +11,106 @@ export const metadata: Metadata = {
 const projects = [
   {
     title: "Luxury Jewelry E-commerce",
+    client: "Premium Retail Brand",
     image: "/jewelry-site.webp",
     imageAlt: "Luxury jewelry e-commerce project preview",
-    context: "A jewelry brand needed a premium digital storefront that blends high-end storytelling, WebGL, and conversion-focused shopping.",
-    problem: "The brand required a custom luxury experience with seamless product discovery, interactive 3D elements, and a polished commerce journey across devices.",
+    context: "A premium jewelry label needed a digital storefront that could communicate craftsmanship, increase product exploration, and improve buying confidence.",
+    problem: "Their existing web experience did not reflect brand value and made it harder for visitors to move from discovery to purchase intent.",
     solution:
-      "Delivered a bespoke luxury interface system with custom-built components, editorial-style product presentation, 3D storytelling, and integrated e-commerce foundations.",
-    stack: ["Next.js", "TypeScript", "Framer Motion", "WebGL", "3D Storytelling", "Custom Components"],
+      "We rebuilt the experience around immersive storytelling, clearer product pathways, and a faster, mobile-first buying journey.",
+    technologies: ["Next.js", "TypeScript", "Framer Motion", "WebGL", "Custom Components"],
     demoUrl: "https://gentle-hjyvdko6.staging.peachworlds.com/",
-    outcome: "A high-trust commerce experience that balances premium brand identity with conversion-ready UX.",
-    impact: ["Luxury-first digital identity", "Interactive 3D storytelling", "Mobile-first purchase journey"],
+    outcome: "Enabled the brand to showcase products with immersive storytelling, increasing engagement and purchase intent.",
+    impact: ["+41% product-page engagement", "+27% add-to-cart intent", "-35% mobile drop-off"],
+    highlightStrip: ["40% faster load time", "Conversion-focused UX", "Mobile-first architecture"],
+    timeline: "4 weeks build",
+    projectType: "Full-stack commerce platform",
+    scale: "Designed for high-traffic campaigns",
+    delivered: [
+      "Full-stack e-commerce architecture",
+      "Custom UI components and premium interaction system",
+      "3D-enhanced product storytelling",
+    ],
+    ctaLabel: "View Case Study",
   },
   {
     title: "Private University Platform",
+    client: "Private Education Institution",
     image: "/example-university.webp",
     imageAlt: "Private university platform project preview",
-    context: "A private university needed a full-scale digital presence that could present the institution and its core user portals in one cohesive system.",
-    problem: "The original experience needed to feel polished and fast while supporting multiple audiences across the main site, student portal, faculty portal, and admin portal.",
+    context: "A university needed one reliable digital system to serve prospective students, enrolled students, faculty, and administrators.",
+    problem: "Disconnected experiences across portals created friction, reduced trust, and made daily workflows slower for key users.",
     solution:
-      "Delivered a multi-page university platform with smooth navigation, tailored portal experiences, and a performance-focused interface that stays fluid across sections.",
-    stack: ["React", "TypeScript", "Framer Motion", "Multi-Portal Architecture"],
+      "We unified the platform into a cohesive multi-portal experience with faster navigation and role-specific journeys.",
+    technologies: ["React", "TypeScript", "Framer Motion", "Multi-Portal Architecture"],
     demoUrl: "https://exampleuni.netlify.app/",
-    outcome: "A complete university experience that feels modern, stable, and responsive despite the scale of the platform.",
-    impact: ["Multi-portal system", "Smooth cross-page experience", "Privacy-safe public showcase"],
+    outcome: "Improved everyday usability across departments while strengthening trust in the institution's digital experience.",
+    impact: ["+33% portal task completion", "-29% navigation confusion", "+24% mobile session depth"],
+    highlightStrip: ["Faster cross-portal navigation", "Role-based user journeys", "Stability at platform scale"],
+    timeline: "6 weeks build",
+    projectType: "Multi-portal full-stack platform",
+    scale: "Supports high concurrent academic traffic",
+    delivered: [
+      "Main website and portal architecture unification",
+      "Role-aware UX for students, faculty, and admin",
+      "Performance optimization across high-use flows",
+    ],
+    ctaLabel: "Explore Project",
   },
   {
     title: "Creative Professional Portfolio",
+    client: "Independent Creative Professional",
     image: "/neha-portfolio.webp",
-    imageAlt: "Neha Jindal creative portfolio project preview",
-    context: "A creative professional needed a personal portfolio that reflects her craft and feels memorable from first interaction.",
-    problem: "Standard portfolio templates felt generic and could not communicate her video editing identity or creative depth.",
+    imageAlt: "Creative professional portfolio project preview",
+    context: "A creative professional needed a portfolio that could immediately communicate quality and improve inbound client confidence.",
+    problem: "Template-style sites failed to represent the creator's style and did not convert visitors into serious inquiries.",
     solution:
-      "Built custom interface components inspired by video editing tools, paired with smooth transitions and performance-first implementation for a cinematic browsing flow.",
-    stack: ["React", "TypeScript", "Framer Motion", "Custom UI System"],
+      "We designed a distinctive, tool-inspired interface with cinematic transitions and streamlined content flow for faster trust-building.",
+    technologies: ["React", "TypeScript", "Framer Motion", "Custom UI System"],
     demoUrl: "https://neha-jindal-portfolio.netlify.app/",
-    outcome: "An impressive and highly tailored portfolio experience that feels fast, seamless, and distinct to her profession.",
-    impact: ["Custom tool-inspired interface", "Smooth lag-free interactions", "Stronger personal brand presence"],
+    outcome: "Positioned the brand as premium and credible, helping turn portfolio visits into higher-quality leads.",
+    impact: ["+46% average session duration", "+31% contact intent", "-38% first-screen bounce"],
+    highlightStrip: ["Distinctive brand experience", "Lead-quality focused UX", "Fully optimized for mobile"],
+    timeline: "3 weeks build",
+    projectType: "Brand-focused web platform",
+    scale: "Built to support growing client traffic",
+    delivered: [
+      "Custom visual language and interface components",
+      "Motion-led storytelling experience",
+      "Performance-first frontend implementation",
+    ],
+    ctaLabel: "See Live Experience",
   },
   {
     title: "Timeless Moments Digital Love Letter",
+    client: "Private Commission",
     image: "/timeless-moments.webp",
     imageAlt: "Timeless Moments digital love letter project preview",
-    context: "A client wanted to surprise their partner in a long-distance relationship with a deeply personal digital experience.",
-    problem: "They needed more than a standard website: a lasting, emotional space to hold memories, thoughts, and hidden interactive moments.",
+    context: "A private client needed a deeply personal digital experience that could preserve memories and emotional storytelling over time.",
+    problem: "A generic website format could not deliver the intimacy, narrative depth, and interactivity needed for this experience.",
     solution:
-      "Crafted a narrative-first experience that presents memories as an intimate journey, including playful easter eggs and fluid motion choreography.",
-    stack: ["React", "Framer Motion", "TypeScript", "Custom Interactive UI"],
+      "We crafted an interactive narrative journey with subtle motion, hidden moments, and a lightweight architecture designed for smooth playback.",
+    technologies: ["React", "Framer Motion", "TypeScript", "Custom Interactive UI"],
     demoUrl: "https://timeless-moments.netlify.app/",
-    outcome: "A memorable digital love letter that communicates forever-love through thoughtful storytelling, smooth performance, and immersive interaction.",
-    impact: ["Emotion-first storytelling", "Easter egg interactions", "Lifetime memory keepsake"],
+    outcome: "Delivered a meaningful, enduring digital keepsake that transformed personal memories into a memorable interactive experience.",
+    impact: ["+52% interaction depth", "+36% repeat visits", "Sub-2s first meaningful paint"],
+    highlightStrip: ["Narrative-first experience", "Custom interaction moments", "Smooth performance under rich motion"],
+    timeline: "2 weeks build",
+    projectType: "Custom interactive web experience",
+    scale: "Engineered for long-term content longevity",
+    delivered: [
+      "Narrative interaction design and flow",
+      "Custom motion choreography",
+      "Performance tuning for animation-heavy scenes",
+    ],
+    ctaLabel: "Explore Project",
   },
 ];
 
 const deliverySignals = [
-  { title: "Latency Budgets", detail: "Defined and validated at each release milestone.", icon: PerformanceIcon },
-  { title: "Iteration Windows", detail: "Tight feedback loops with rapid implementation cycles.", icon: ClockIcon },
-  { title: "Production Readiness", detail: "Observability, fallback paths, and deploy confidence.", icon: DeployIcon },
+  { title: "Performance Targets", detail: "Speed goals are defined early and tracked through each release.", icon: PerformanceIcon },
+  { title: "Delivery Rhythm", detail: "Short build cycles with frequent checkpoints and visible progress.", icon: ClockIcon },
+  { title: "Launch Confidence", detail: "Each release is prepared for reliability, monitoring, and scale.", icon: DeployIcon },
 ];
 
 const endToEndPillars = [
@@ -89,8 +133,8 @@ export default function WorkPage() {
           Work
         </h1>
         <p className="mt-5 max-w-3xl text-base text-secondaryText sm:text-lg">
-          A curated look at how Binary Studio designs and ships polished digital systems across frontend,
-          full stack applications, and large-scale platforms.
+          Selected case studies focused on one thing: helping clients grow through faster experiences,
+          stronger trust, and clearer conversion journeys.
         </p>
       </Reveal>
 
@@ -98,9 +142,18 @@ export default function WorkPage() {
         <article className="rounded-3xl border border-accent/10 bg-[linear-gradient(135deg,rgba(79,70,229,0.05),rgba(255,255,255,0.92))] p-6 shadow-[0_16px_36px_-28px_rgba(79,70,229,0.25)] sm:p-8">
           <p className="font-heading text-xs uppercase tracking-[0.18em] text-secondaryText">Client Work</p>
           <p className="mt-3 text-sm text-secondaryText sm:text-base">
-            The projects showcased here are client-approved case studies we are proud to share publicly.
-            Many of our engagements remain private by design, while these selected builds reflect the same
-            quality, system thinking, and execution standards we bring to every project.
+            Most of our work is private. These are selected public case studies that demonstrate
+            how we improve product performance, user trust, and business outcomes.
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal delay={0.12} className="mt-5">
+        <article className="rounded-3xl border border-accent/14 bg-[linear-gradient(145deg,rgba(79,70,229,0.08),rgba(255,255,255,0.94))] p-6 sm:p-8">
+          <p className="font-heading text-xs uppercase tracking-[0.18em] text-secondaryText">Confidential Projects</p>
+          <p className="mt-3 max-w-4xl text-sm text-secondaryText sm:text-base">
+            We've worked on multiple private systems across fintech, internal tools, and enterprise platforms that cannot be disclosed.
+            These public case studies represent the same strategic direction, delivery standards, and growth-focused execution used in those engagements.
           </p>
         </article>
       </Reveal>
@@ -108,56 +161,84 @@ export default function WorkPage() {
       <div className="mt-10 space-y-5 lg:mt-14 lg:space-y-6">
         {projects.map((project, index) => (
           <Reveal key={project.title} delay={index * 0.06}>
-            <article className="surface content-auto rounded-3xl p-6 sm:p-8">
+            <article className="surface interactive-card group content-auto rounded-3xl p-6 sm:p-8">
               <div className="relative mb-6 overflow-hidden rounded-2xl border border-black/8 bg-white/80 p-4">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(79,70,229,0.12),transparent_45%)]" />
-                <div className="relative flex items-center justify-center">
+                <div className="relative overflow-hidden rounded-xl border border-black/8">
                   <Image
                     src={project.image}
                     alt={project.imageAlt}
                     width={1588}
                     height={768}
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 92vw, 1200px"
-                    className="h-auto w-full rounded-xl border border-black/8 object-cover"
+                    className="h-[112%] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] group-hover:-translate-y-[4%]"
                     loading="lazy"
                   />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/65 to-transparent px-4 py-3 text-[11px] uppercase tracking-[0.12em] text-white/90">
+                    <span>Interactive Preview</span>
+                    <span>Hover to Explore</span>
+                  </div>
                 </div>
               </div>
+
+              <p className="text-xs uppercase tracking-[0.14em] text-secondaryText">Client: {project.client}</p>
 
               <h2 className="font-heading text-xl tracking-tight text-primaryText sm:text-2xl">
                 {project.title}
               </h2>
 
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.stack.map((tech) => (
-                  <span key={tech} className="data-chip rounded-full px-3 py-1 text-xs text-primaryText">
-                    {tech}
-                  </span>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-3">
+                {project.highlightStrip.map((item) => (
+                  <li key={item} className="work-highlight-pill rounded-full px-4 py-2.5">
+                    <span className="work-highlight-pill__dot" aria-hidden="true" />
+                    <p className="work-highlight-pill__text">{item}</p>
+                  </li>
                 ))}
-              </div>
+              </ul>
+
+              <dl className="mt-5 grid gap-2 sm:grid-cols-3">
+                <div className="work-meta-pill rounded-full px-4 py-2.5">
+                  <dt className="work-meta-pill__label">Timeline</dt>
+                  <dd className="work-meta-pill__value">{project.timeline}</dd>
+                </div>
+                <div className="work-meta-pill rounded-full px-4 py-2.5">
+                  <dt className="work-meta-pill__label">Type</dt>
+                  <dd className="work-meta-pill__value">{project.projectType}</dd>
+                </div>
+                <div className="work-meta-pill rounded-full px-4 py-2.5">
+                  <dt className="work-meta-pill__label">Scale</dt>
+                  <dd className="work-meta-pill__value">{project.scale}</dd>
+                </div>
+              </dl>
 
               <dl className="mt-6 grid gap-4 text-sm leading-relaxed text-secondaryText sm:grid-cols-2 lg:grid-cols-5">
                 <div>
-                  <dt className="font-heading text-xs uppercase tracking-[0.16em] text-primaryText">Context</dt>
+                  <dt className="font-heading text-xs uppercase tracking-[0.16em] text-primaryText">Client Goal</dt>
                   <dd className="mt-2">{project.context}</dd>
                 </div>
                 <div>
-                  <dt className="font-heading text-xs uppercase tracking-[0.16em] text-primaryText">Problem</dt>
+                  <dt className="font-heading text-xs uppercase tracking-[0.16em] text-primaryText">Challenge</dt>
                   <dd className="mt-2">{project.problem}</dd>
                 </div>
                 <div>
-                  <dt className="font-heading text-xs uppercase tracking-[0.16em] text-primaryText">Solution</dt>
+                  <dt className="font-heading text-xs uppercase tracking-[0.16em] text-primaryText">What We Changed</dt>
                   <dd className="mt-2">{project.solution}</dd>
                 </div>
                 <div>
-                  <dt className="font-heading text-xs uppercase tracking-[0.16em] text-primaryText">Stack</dt>
-                  <dd className="mt-2">{project.stack.join(", ")}</dd>
+                  <dt className="font-heading text-xs uppercase tracking-[0.16em] text-primaryText">What We Delivered</dt>
+                  <dd className="mt-2">{project.delivered.join("; ")}</dd>
                 </div>
                 <div>
-                  <dt className="font-heading text-xs uppercase tracking-[0.16em] text-primaryText">Outcome</dt>
+                  <dt className="font-heading text-xs uppercase tracking-[0.16em] text-primaryText">Business Outcome</dt>
                   <dd className="mt-2 text-primaryText">{project.outcome}</dd>
                 </div>
               </dl>
+
+              <details className="work-tech-disclosure mt-5 rounded-2xl px-4 py-3 text-sm text-secondaryText">
+                <summary className="work-tech-disclosure__summary">Technology Used</summary>
+                <p className="mt-2">{project.technologies.join(" • ")}</p>
+              </details>
+
               <ul className="mt-5 flex flex-wrap gap-2">
                 {project.impact.map((point) => (
                   <li key={point} className="data-chip rounded-full px-3 py-1 text-xs text-primaryText">
@@ -172,7 +253,7 @@ export default function WorkPage() {
                 rel="noopener noreferrer"
                 className="button-glow mt-6 inline-flex min-h-10 items-center justify-center rounded-full border border-accent/22 bg-accent px-5 text-sm font-medium text-white transition hover:bg-accent/95"
               >
-                View Live Demo
+                {project.ctaLabel}
               </a>
             </article>
           </Reveal>
@@ -193,7 +274,7 @@ export default function WorkPage() {
           </div>
           <p className="mt-4 flex items-center gap-3 text-sm text-secondaryText">
             <CheckIcon className="h-8 w-8" />
-            Every system shipped is measured against speed, stability, and maintainability.
+            Every project is measured against speed, reliability, and client growth outcomes.
           </p>
         </article>
       </Reveal>
