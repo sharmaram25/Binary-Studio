@@ -64,20 +64,20 @@ const heroCapabilities = ["Web Apps", "Mobile Apps", "AI Systems", "Custom Softw
 export default function Home() {
   return (
     <>
-      <section className="relative flex min-h-[68vh] flex-col justify-center">
-        <div className="pointer-events-none absolute right-4 top-8 opacity-[0.14] sm:right-6 sm:top-10 sm:opacity-[0.12] lg:right-6 lg:top-1/2 lg:-translate-y-1/2 lg:opacity-[0.11]">
+      <section className="home-hero relative flex min-h-[68vh] flex-col justify-center">
+        <div className="home-hero__mark pointer-events-none absolute right-4 top-8 opacity-[0.14] sm:right-6 sm:top-10 sm:opacity-[0.12] lg:right-6 lg:top-1/2 lg:-translate-y-1/2 lg:opacity-[0.11]">
           <LogoMark className="h-24 w-24 sm:h-32 sm:w-32 lg:h-64 lg:w-64" title="Binary Studio watermark" />
         </div>
 
         <div className="relative z-10">
           <Reveal>
-            <p className="mb-4 font-heading text-xs uppercase tracking-[0.22em] text-secondaryText">
+            <p className="home-hero__eyebrow mb-4 font-heading text-xs uppercase tracking-[0.22em] text-secondaryText">
               Founder-Led Engineering Studio
             </p>
           </Reveal>
 
           <Reveal delay={0.05}>
-            <h1 className="max-w-4xl font-heading text-[clamp(2.2rem,6vw,4.8rem)] leading-[1.05] tracking-tight text-primaryText">
+            <h1 className="home-hero__title max-w-4xl font-heading text-[clamp(2.2rem,6vw,4.8rem)] leading-[1.05] tracking-tight text-primaryText">
               Engineered Systems.
               <br />
               Built to Scale.
@@ -85,22 +85,30 @@ export default function Home() {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <p className="mt-8 max-w-2xl font-heading text-sm uppercase tracking-[0.12em] text-secondaryText sm:text-base">
+            <p className="home-hero__trustline mt-8 max-w-2xl font-heading text-sm uppercase tracking-[0.12em] text-secondaryText sm:text-base">
               Trusted by founders building scalable products
             </p>
           </Reveal>
 
           <Reveal delay={0.16} className="mt-5 max-w-3xl">
-            <ul className="flex flex-wrap gap-2.5">
+            <ul className="hidden flex-wrap gap-2.5 sm:flex">
               {heroCapabilities.map((item) => (
                 <li key={item} className="data-chip rounded-full px-4 py-2 text-sm font-medium text-primaryText">
                   {item}
                 </li>
               ))}
             </ul>
+
+            <div className="home-hero__capabilities-mobile sm:hidden">
+              {heroCapabilities.map((item) => (
+                <span key={item} className="home-hero__capability-badge">
+                  {item}
+                </span>
+              ))}
+            </div>
           </Reveal>
 
-          <Reveal delay={0.2} className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <Reveal delay={0.2} className="home-hero__actions mt-10 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/work"
               className="button-glow inline-flex min-h-11 items-center justify-center rounded-full border border-accent/20 bg-accent px-6 text-sm font-medium text-white transition hover:bg-accent/95"
@@ -109,14 +117,14 @@ export default function Home() {
             </Link>
             <Link
               href="/contact"
-              className="button-glow inline-flex min-h-11 items-center justify-center rounded-full border border-black/10 bg-white/75 px-6 text-sm font-medium text-primaryText transition hover:border-accent/40"
+              className="home-hero__secondary-cta button-glow inline-flex min-h-11 items-center justify-center rounded-full border border-black/10 bg-white/75 px-6 text-sm font-medium text-primaryText transition hover:border-accent/40"
             >
               Start Your Project
             </Link>
           </Reveal>
 
-          <Reveal delay={0.26} className="mt-8 max-w-4xl">
-            <div className="hero-metric-strip">
+          <Reveal delay={0.26} className="home-hero__metrics-wrap mt-8 max-w-4xl">
+            <div className="hero-metric-strip home-hero__metrics">
               {heroTrustSignals.map((item) => (
                 <div key={item.label} className="hero-metric-strip__item">
                   <p className="hero-metric-strip__value">{item.value}</p>
