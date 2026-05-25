@@ -20,6 +20,7 @@ export function Navigation() {
   const [isDetached, setIsDetached] = useState(false);
   const liteMode = usePerformanceMode();
   const { scrollY } = useScroll();
+  const normalizedPath = pathname !== "/" && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsDetached(latest > 4);
@@ -78,7 +79,7 @@ export function Navigation() {
 
           <ul className="hidden items-center gap-2 md:flex">
             {links.map((link) => {
-              const active = link.href === "/" ? pathname === "/" : pathname === link.href;
+              const active = link.href === "/" ? normalizedPath === "/" : normalizedPath === link.href;
 
               return (
                 <li key={link.href} className="relative">
@@ -116,7 +117,7 @@ export function Navigation() {
             >
               <ul className="flex flex-col gap-1.5">
                 {links.map((link, index) => {
-                  const active = link.href === "/" ? pathname === "/" : pathname === link.href;
+                  const active = link.href === "/" ? normalizedPath === "/" : normalizedPath === link.href;
 
                   return (
                     <motion.li

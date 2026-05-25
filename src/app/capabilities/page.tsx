@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   title: "Capabilities",
 };
 
+const siteUrl = "https://binary-studio.netlify.app";
+
 const philosophy = [
   {
     title: "Structure over shortcuts",
@@ -39,34 +41,108 @@ const stackMatrix = [
   {
     title: "Full Stack Web",
     icon: DeveloperIcon,
-    tools: ["Next.js", "React", "TypeScript", "Node.js", "NestJS", "Express", "PostgreSQL", "MongoDB", "Redis", "GraphQL"],
+    tools: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "NestJS",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "GraphQL",
+    ],
   },
   {
     title: "Data Systems",
     icon: WorkflowIcon,
-    tools: ["ETL / ELT", "Real-Time Pipelines", "Kafka", "ClickHouse", "BigQuery", "Snowflake", "Analytics Layers"],
+    tools: [
+      "ETL / ELT",
+      "Kafka",
+      "Spark",
+      "Airflow",
+      "dbt",
+      "BigQuery",
+      "Snowflake",
+      "ClickHouse",
+      "Delta Lake",
+    ],
   },
   {
     title: "AI / ML",
     icon: ApiIcon,
-    tools: ["LLM Integrations", "RAG Systems", "Embeddings", "Vector Databases", "Model Serving", "Evaluation Workflows"],
+    tools: [
+      "OpenAI",
+      "Anthropic",
+      "Llama",
+      "RAG Systems",
+      "Embeddings",
+      "Pinecone",
+      "Weaviate",
+      "Model Serving",
+      "Evaluation",
+    ],
   },
   {
     title: "Android & Mobile",
     icon: DeployIcon,
-    tools: ["Kotlin", "Jetpack Compose", "React Native", "Offline-First Data", "Push Infrastructure"],
+    tools: [
+      "Kotlin",
+      "Jetpack Compose",
+      "SwiftUI",
+      "React Native",
+      "Flutter",
+      "Offline-First",
+      "Push Infrastructure",
+      "Payments",
+    ],
   },
   {
     title: "Cloud & DevOps",
     icon: ShieldIcon,
-    tools: ["Vercel", "Docker", "CI/CD", "Infrastructure as Code", "Monitoring", "Alerting", "Zero-Downtime Deployments"],
+    tools: [
+      "AWS",
+      "GCP",
+      "Vercel",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "CI/CD",
+      "Observability",
+      "Sentry",
+    ],
   },
   {
     title: "Engineering Quality",
     icon: CheckIcon,
-    tools: ["System Design", "Performance Budgets", "Security Reviews", "Load Testing", "Architecture Audits", "Release Controls"],
+    tools: [
+      "System Design",
+      "Performance Budgets",
+      "SLOs",
+      "Security Reviews",
+      "Load Testing",
+      "Architecture Reviews",
+      "Release Controls",
+      "Automated QA",
+    ],
   },
 ];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Binary Studio Capabilities",
+  description:
+    "Multi-domain engineering services covering full stack, data systems, AI/ML, mobile, and DevOps.",
+  url: `${siteUrl}/capabilities`,
+  serviceType: stackMatrix.map((group) => group.title),
+  areaServed: "Global",
+  provider: {
+    "@id": `${siteUrl}/#organization`,
+  },
+};
+const jsonLdScript = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
 const executionModel = [
   "Requirements and system context mapping",
@@ -79,6 +155,10 @@ const executionModel = [
 export default function CapabilitiesPage() {
   return (
     <section className="py-4 md:py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript }}
+      />
       <Reveal>
         <p className="font-heading text-xs uppercase tracking-[0.22em] text-secondaryText">Capabilities</p>
         <h1 className="mt-4 max-w-5xl font-heading text-[clamp(2rem,5vw,3.8rem)] leading-[1.08] tracking-tight text-primaryText">

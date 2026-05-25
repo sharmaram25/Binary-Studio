@@ -8,7 +8,33 @@ export const metadata: Metadata = {
   title: "Work",
 };
 
+const siteUrl = "https://binary-studio.netlify.app";
+
 const projects = [
+  {
+    title: "Senior Full-Stack Engineer Portfolio",
+    client: "Rani Barkhane",
+    image: "/rani-portfolio.webp",
+    imageAlt: "Rani Barkhane senior full-stack developer portfolio preview",
+    context: "A senior full-stack engineer with 6+ years of experience required a distinguished digital footprint to elevate her market presence, exhibit engineering depth, and facilitate high-value recruiter interactions.",
+    problem: "Standard web portfolio formats failed to capture the architectural complexity of her past work or provide a frictionless, edge-case resilient channel for enterprise recruiters to initiate contact.",
+    solution:
+      "We architected a responsive, dual-modality engineering portfolio that delivers bespoke, hardware-accelerated UI experiences across desktop and mobile, ensuring an elegant and high-performance showcase.",
+    technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS 4", "Motion & Lenis"],
+    demoUrl: "https://rani-portfolio-b.netlify.app/",
+    outcome: "Deployed a visually striking, highly optimized platform that positions the engineer competitively while streamlining the recruitment pipeline.",
+    impact: ["Adaptive dual-interface", "Streamlined recruiter UX", "Sub-100ms interaction latency"],
+    highlightStrip: ["Next.js 15 Architecture", "Hardware-accelerated Motion", "Recruiter-optimized flow"],
+    timeline: "1 Week build",
+    projectType: "High-performance professional portfolio",
+    scale: "Optimized for global recruiter connectivity",
+    delivered: [
+      "Dual-interface responsive architecture",
+      "Advanced motion and scroll rendering",
+      "Streamlined recruitment pathway",
+    ],
+    ctaLabel: "View Experience",
+  },
   {
     title: "Luxury Jewelry E-commerce",
     client: "Premium Retail Brand",
@@ -71,7 +97,7 @@ const projects = [
     outcome: "Positioned the brand as premium and credible, helping turn portfolio visits into higher-quality leads.",
     impact: ["+46% average session duration", "+31% contact intent", "-38% first-screen bounce"],
     highlightStrip: ["Distinctive brand experience", "Lead-quality focused UX", "Fully optimized for mobile"],
-    timeline: "3 weeks build",
+    timeline: "1 Week build",
     projectType: "Brand-focused web platform",
     scale: "Built to support growing client traffic",
     delivered: [
@@ -107,6 +133,26 @@ const projects = [
   },
 ];
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Binary Studio Work",
+  description:
+    "Selected case studies focused on helping clients grow through performance, trust, and conversion gains.",
+  url: `${siteUrl}/work`,
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: projects.map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: project.title,
+      description: project.outcome,
+      url: project.demoUrl,
+    })),
+  },
+};
+const jsonLdScript = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+
 const deliverySignals = [
   { title: "Performance Targets", detail: "Speed goals are defined early and tracked through each release.", icon: PerformanceIcon },
   { title: "Delivery Rhythm", detail: "Short build cycles with frequent checkpoints and visible progress.", icon: ClockIcon },
@@ -125,6 +171,10 @@ const endToEndPillars = [
 export default function WorkPage() {
   return (
     <section className="py-4 md:py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript }}
+      />
       <Reveal>
         <p className="font-heading text-xs uppercase tracking-[0.22em] text-secondaryText">
           Selected Systems
@@ -152,7 +202,7 @@ export default function WorkPage() {
         <article className="rounded-3xl border border-accent/14 bg-[linear-gradient(145deg,rgba(79,70,229,0.08),rgba(255,255,255,0.94))] p-6 sm:p-8">
           <p className="font-heading text-xs uppercase tracking-[0.18em] text-secondaryText">Confidential Projects</p>
           <p className="mt-3 max-w-4xl text-sm text-secondaryText sm:text-base">
-            We've worked on multiple private systems across fintech, internal tools, and enterprise platforms that cannot be disclosed.
+            We&apos;ve worked on multiple private systems across fintech, internal tools, and enterprise platforms that cannot be disclosed.
             These public case studies represent the same strategic direction, delivery standards, and growth-focused execution used in those engagements.
           </p>
         </article>
@@ -187,31 +237,55 @@ export default function WorkPage() {
                 {project.title}
               </h2>
 
-              <ul className="mt-4 grid gap-2 sm:grid-cols-3">
+              <ul className="mt-4 hidden flex-wrap gap-x-6 gap-y-2 text-sm text-secondaryText sm:flex">
                 {project.highlightStrip.map((item) => (
-                  <li key={item} className="work-highlight-pill rounded-full px-4 py-2.5">
-                    <span className="work-highlight-pill__dot" aria-hidden="true" />
-                    <p className="work-highlight-pill__text">{item}</p>
+                  <li key={item} className="inline-flex items-center gap-2 font-medium text-primaryText">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
 
-              <dl className="mt-5 grid gap-2 sm:grid-cols-3">
-                <div className="work-meta-pill rounded-full px-4 py-2.5">
-                  <dt className="work-meta-pill__label">Timeline</dt>
-                  <dd className="work-meta-pill__value">{project.timeline}</dd>
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-secondaryText sm:hidden">
+                {project.highlightStrip.slice(0, 2).map((item) => (
+                  <li key={item} className="inline-flex items-center gap-2 font-medium text-primaryText">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <dl className="mt-5 hidden gap-3 rounded-2xl border border-black/8 bg-white/70 p-4 text-sm sm:grid sm:grid-cols-3">
+                <div>
+                  <dt className="text-[0.65rem] uppercase tracking-[0.12em] text-secondaryText">Timeline</dt>
+                  <dd className="mt-1 font-medium text-primaryText">{project.timeline}</dd>
                 </div>
-                <div className="work-meta-pill rounded-full px-4 py-2.5">
-                  <dt className="work-meta-pill__label">Type</dt>
-                  <dd className="work-meta-pill__value">{project.projectType}</dd>
+                <div>
+                  <dt className="text-[0.65rem] uppercase tracking-[0.12em] text-secondaryText">Type</dt>
+                  <dd className="mt-1 font-medium text-primaryText">{project.projectType}</dd>
                 </div>
-                <div className="work-meta-pill rounded-full px-4 py-2.5">
-                  <dt className="work-meta-pill__label">Scale</dt>
-                  <dd className="work-meta-pill__value">{project.scale}</dd>
+                <div>
+                  <dt className="text-[0.65rem] uppercase tracking-[0.12em] text-secondaryText">Scale</dt>
+                  <dd className="mt-1 font-medium text-primaryText">{project.scale}</dd>
                 </div>
               </dl>
 
-              <dl className="mt-6 grid gap-4 text-sm leading-relaxed text-secondaryText sm:grid-cols-2 lg:grid-cols-5">
+              <dl className="mt-4 grid gap-3 rounded-2xl border border-black/8 bg-white/70 p-4 text-sm sm:hidden">
+                <div>
+                  <dt className="text-[0.65rem] uppercase tracking-[0.12em] text-secondaryText">Timeline</dt>
+                  <dd className="mt-1 font-medium text-primaryText">{project.timeline}</dd>
+                </div>
+                <div>
+                  <dt className="text-[0.65rem] uppercase tracking-[0.12em] text-secondaryText">Type</dt>
+                  <dd className="mt-1 font-medium text-primaryText">{project.projectType}</dd>
+                </div>
+              </dl>
+
+              <p className="mt-4 text-sm text-secondaryText sm:hidden">
+                {project.outcome}
+              </p>
+
+              <dl className="mt-6 hidden gap-4 text-sm leading-relaxed text-secondaryText sm:grid sm:grid-cols-2 lg:grid-cols-5">
                 <div>
                   <dt className="font-heading text-xs uppercase tracking-[0.16em] text-primaryText">Client Goal</dt>
                   <dd className="mt-2">{project.context}</dd>
@@ -234,15 +308,25 @@ export default function WorkPage() {
                 </div>
               </dl>
 
-              <details className="work-tech-disclosure mt-5 rounded-2xl px-4 py-3 text-sm text-secondaryText">
+              <details className="work-tech-disclosure mt-5 hidden rounded-2xl px-4 py-3 text-sm text-secondaryText sm:block">
                 <summary className="work-tech-disclosure__summary">Technology Used</summary>
                 <p className="mt-2">{project.technologies.join(" • ")}</p>
               </details>
 
-              <ul className="mt-5 flex flex-wrap gap-2">
+              <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-secondaryText sm:hidden">
+                {project.impact.slice(0, 2).map((point) => (
+                  <li key={point} className="inline-flex items-center gap-2 font-medium text-primaryText">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <ul className="mt-5 hidden flex-wrap gap-x-6 gap-y-2 text-sm text-secondaryText sm:flex">
                 {project.impact.map((point) => (
-                  <li key={point} className="data-chip rounded-full px-3 py-1 text-xs text-primaryText">
-                    {point}
+                  <li key={point} className="inline-flex items-center gap-2 font-medium text-primaryText">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                    <span>{point}</span>
                   </li>
                 ))}
               </ul>
@@ -251,7 +335,7 @@ export default function WorkPage() {
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="button-glow mt-6 inline-flex min-h-10 items-center justify-center rounded-full border border-accent/22 bg-accent px-5 text-sm font-medium text-white transition hover:bg-accent/95"
+                className="button-glow mt-5 inline-flex min-h-10 items-center justify-center rounded-full border border-accent/22 bg-accent px-5 text-sm font-medium text-white transition hover:bg-accent/95 sm:mt-6"
               >
                 {project.ctaLabel}
               </a>

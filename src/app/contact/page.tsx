@@ -77,10 +77,10 @@ export default function ContactPage() {
         </Reveal>
 
         <div className="mt-6 grid items-stretch gap-5 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
+          <Reveal className="min-w-0 lg:col-span-7">
             <a
               href={`mailto:${businessEmail}`}
-              className="interactive-card group relative flex h-full min-h-[16rem] flex-col justify-between overflow-hidden rounded-3xl border border-black/8 bg-white/84 p-6 sm:p-8"
+              className="interactive-card group relative flex h-full min-h-[12.5rem] flex-col justify-between overflow-hidden rounded-3xl border border-black/8 bg-white/84 p-5 sm:min-h-[16rem] sm:p-8"
             >
               <div className="absolute -right-8 -top-10 h-32 w-32 rounded-full bg-accent/12 blur-2xl transition duration-300 group-hover:bg-accent/20" />
               <div className="relative">
@@ -89,11 +89,11 @@ export default function ContactPage() {
                   General Inquiries
                 </div>
 
-                <h3 className="mt-6 font-heading text-2xl tracking-tight text-primaryText sm:text-3xl">
+                <h3 className="mt-6 break-words font-heading text-2xl tracking-tight text-primaryText sm:text-3xl">
                   {businessEmail}
                 </h3>
 
-                <p className="mt-3 max-w-xl text-sm text-secondaryText sm:text-base">
+                <p className="mt-3 text-sm text-secondaryText sm:max-w-xl sm:text-base">
                   Partnerships, collaborations, and general business inquiries.
                 </p>
 
@@ -104,8 +104,8 @@ export default function ContactPage() {
             </a>
           </Reveal>
 
-          <Reveal delay={0.08} className="lg:col-span-5">
-            <aside className="surface h-full rounded-3xl p-6">
+          <Reveal delay={0.08} className="min-w-0 lg:col-span-5">
+            <aside className="surface h-full rounded-3xl p-5 sm:p-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs text-emerald-700">
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
                 Response within 48 hours

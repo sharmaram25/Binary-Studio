@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const VISIT_KEY = "binary-studio-first-visit-seen";
-const CURTAIN_ENTER_MS = 900;
-const CURTAIN_TOTAL_MS = 1500;
+const CURTAIN_ENTER_MS = 650;
+const CURTAIN_TOTAL_MS = 1100;
 
 type CurtainStage = "blocking" | "revealing" | "hidden";
 
@@ -33,34 +33,56 @@ function shouldUseLiteMode() {
 export function InitialCurtain() {
   const pathname = usePathname();
   const isHomeRoute = pathname === "/";
-  const [stage, setStage] = useState<CurtainStage>(() => (isHomeRoute ? "blocking" : "hidden"));
+  const [stage, setStage] = useState<CurtainStage>("hidden");
 
   useEffect(() => {
-    const liteMode = shouldUseLiteMode();
-
-    if (!isHomeRoute || liteMode) {
-      window.sessionStorage.setItem(VISIT_KEY, "1");
-      const hideImmediately = window.setTimeout(() => {
-        setStage("hidden");
-      }, 0);
-
-      return () => {
-        window.clearTimeout(hideImmediately);
-      };
+    if (!isHomeRoute) {
+      return undefined;
     }
+
+    const liteMode = shouldUseLiteMode();
+    const hasSeen = window.sessionStorage.getItem(VISIT_KEY) === "1";
+
+    if (hasSeen || liteMode) {
+      window.sessionStorage.setItem(VISIT_KEY, "1");
+      return undefined;
+    }
+
+    const showTimeout = window.setTimeout(() => {
+      setStage("blocking");
+    }, 0);
 
     const revealTimeout = window.setTimeout(() => {
       setStage("revealing");
     }, CURTAIN_ENTER_MS);
 
-    const doneTimeout = window.setTimeout(() => {
-      setStage("hidden");
-      window.sessionStorage.setItem(VISIT_KEY, "1");
-    }, CURTAIN_TOTAL_MS);
+    let doneTimeout = 0;
 
-    return () => {
+    const dismiss = () => {
+      window.clearTimeout(showTimeout);
       window.clearTimeout(revealTimeout);
       window.clearTimeout(doneTimeout);
+
+      setStage("hidden");
+      window.sessionStorage.setItem(VISIT_KEY, "1");
+    };
+
+    doneTimeout = window.setTimeout(() => {
+      dismiss();
+    }, CURTAIN_TOTAL_MS);
+
+    window.addEventListener("pointerdown", dismiss, { once: true });
+    window.addEventListener("keydown", dismiss, { once: true });
+    window.addEventListener("wheel", dismiss, { passive: true, once: true });
+
+    return () => {
+      window.clearTimeout(showTimeout);
+      window.clearTimeout(revealTimeout);
+      window.clearTimeout(doneTimeout);
+
+      window.removeEventListener("pointerdown", dismiss);
+      window.removeEventListener("keydown", dismiss);
+      window.removeEventListener("wheel", dismiss);
     };
   }, [isHomeRoute]);
 

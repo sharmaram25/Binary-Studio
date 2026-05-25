@@ -14,12 +14,16 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
   const liteMode = usePerformanceMode();
   const staticMode = reduceMotion || liteMode;
 
+  if (staticMode) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
-      initial={staticMode ? { opacity: 0 } : { opacity: 0, y: 10 }}
-      whileInView={staticMode ? { opacity: 1 } : { opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: staticMode ? 0.18 : 0.34, delay: staticMode ? 0 : delay, ease: "easeOut" }}
+      transition={{ duration: 0.34, delay, ease: "easeOut" }}
       className={className}
     >
       {children}

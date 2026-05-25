@@ -30,6 +30,8 @@ export function CustomCursor() {
     const enabled = finePointer.matches && hoveringPointer.matches;
     const cursor = cursorRef.current;
 
+    document.documentElement.classList.remove("site-cursor-hidden");
+
     if (!cursor || !enabled) {
       return () => {
         document.documentElement.classList.remove("site-cursor-hidden");
