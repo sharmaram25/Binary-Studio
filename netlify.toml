@@ -1,3 +1,9 @@
 [build]
   command = "npm run build"
   publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Security and caching headers live in public/_headers, so they apply both to
+# Git-connected builds and to drag-and-drop deploys of the out/ folder.

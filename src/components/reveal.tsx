@@ -1,32 +1,23 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
-import { usePerformanceMode } from "@/components/use-performance-mode";
+import type { CSSProperties, ElementType, ReactNode } from "react";
 
 type RevealProps = {
-  children: React.ReactNode;
+  children: ReactNode;
+  as?: ElementType;
   delay?: number;
   className?: string;
+  id?: string;
 };
 
-export function Reveal({ children, delay = 0, className }: RevealProps) {
-  const reduceMotion = useReducedMotion();
-  const liteMode = usePerformanceMode();
-  const staticMode = reduceMotion || liteMode;
-
-  if (staticMode) {
-    return <div className={className}>{children}</div>;
-  }
+/**
+ * Fades an element in as it scrolls into view. Visible by default; see
+ * the `[data-reveal]` rules in globals.css and <RevealObserver />.
+ */
+export function Reveal({ children, as: Tag = "div", delay = 0, className, id }: RevealProps) {
+  const style = delay ? ({ "--reveal-delay": `${delay}ms` } as CSSProperties) : undefined;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.34, delay, ease: "easeOut" }}
-      className={className}
-    >
+    <Tag id={id} data-reveal="" className={className} style={style}>
       {children}
-    </motion.div>
+    </Tag>
   );
 }

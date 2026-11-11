@@ -1,242 +1,198 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { CtaSection } from "@/components/cta-section";
 import { Reveal } from "@/components/reveal";
-import {
-  ApiIcon,
-  ArchitectureIcon,
-  CheckIcon,
-  DeployIcon,
-  DeveloperIcon,
-  PerformanceIcon,
-  ScaleIcon,
-  ShieldIcon,
-  WorkflowIcon,
-} from "@/components/system-icons";
+import { PageIntro } from "@/components/page-intro";
+import { Check, Plus } from "@/components/ui/icons";
+import { services, stack } from "@/lib/services";
+import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
+import { pageMetadata, site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Capabilities",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Website & Web App Development Services",
+  description:
+    "Website design and development, custom web apps, online stores, mobile apps and AI features. Planned, designed and built end to end by one founder-led studio.",
+  path: "/capabilities/",
+});
 
-const siteUrl = "https://binary-studio.netlify.app";
-
-const philosophy = [
+const principles = [
   {
-    title: "Structure over shortcuts",
-    detail: "Systems are designed for maintainability, not temporary convenience.",
-    icon: ArchitectureIcon,
+    title: "Speed is a feature",
+    body: "Slow sites lose customers. Every build has a performance budget and is tested on mid-range phones, not just fast laptops.",
   },
   {
-    title: "Performance over decoration",
-    detail: "Every build prioritizes responsiveness, stability, and runtime efficiency.",
-    icon: PerformanceIcon,
+    title: "Built to be maintained",
+    body: "Clean, documented code on mainstream tools, so you’re never locked in and any good developer can pick it up later.",
   },
   {
-    title: "Scalability over quick fixes",
-    detail: "Architecture is built to grow with product and business complexity.",
-    icon: ScaleIcon,
+    title: "Plain English, always",
+    body: "You’ll understand every decision and the reason behind it. If something doesn’t fit the budget, you’ll hear it early, with alternatives.",
   },
 ];
 
-const stackMatrix = [
+const faqs = [
   {
-    title: "Full Stack Web",
-    icon: DeveloperIcon,
-    tools: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Node.js",
-      "NestJS",
-      "Express",
-      "PostgreSQL",
-      "Prisma",
-      "Redis",
-      "GraphQL",
-    ],
+    q: "How much does a project cost?",
+    a: "Every project is quoted individually after a first conversation. You receive a written estimate before any work begins, and you’re never billed beyond what was agreed.",
   },
   {
-    title: "Data Systems",
-    icon: WorkflowIcon,
-    tools: [
-      "ETL / ELT",
-      "Kafka",
-      "Spark",
-      "Airflow",
-      "dbt",
-      "BigQuery",
-      "Snowflake",
-      "ClickHouse",
-      "Delta Lake",
-    ],
+    q: "How long will it take?",
+    a: "Most websites launch in one to three weeks. Online stores and larger platforms take four to six. Your timeline is set out in the estimate, and you’re kept updated against it at every stage.",
   },
   {
-    title: "AI / ML",
-    icon: ApiIcon,
-    tools: [
-      "OpenAI",
-      "Anthropic",
-      "Llama",
-      "RAG Systems",
-      "Embeddings",
-      "Pinecone",
-      "Weaviate",
-      "Model Serving",
-      "Evaluation",
-    ],
+    q: "Who will I be working with?",
+    a: `${site.founder.name}, the founder, from the first call to launch and beyond. Every project is scoped, designed and built under direct founder ownership, with one point of contact throughout.`,
   },
   {
-    title: "Android & Mobile",
-    icon: DeployIcon,
-    tools: [
-      "Kotlin",
-      "Jetpack Compose",
-      "SwiftUI",
-      "React Native",
-      "Flutter",
-      "Offline-First",
-      "Push Infrastructure",
-      "Payments",
-    ],
+    q: "Do you work with clients remotely?",
+    a: "Yes. Most of our clients are remote. We work across time zones, with regular updates by email and video calls scheduled around you.",
   },
   {
-    title: "Cloud & DevOps",
-    icon: ShieldIcon,
-    tools: [
-      "AWS",
-      "GCP",
-      "Vercel",
-      "Docker",
-      "Kubernetes",
-      "Terraform",
-      "CI/CD",
-      "Observability",
-      "Sentry",
-    ],
+    q: "Will I own the website and the code?",
+    a: "Yes. Once the project is paid for, the code, design files and accounts are yours outright. Everything is built on standard tools, so you’re never locked in.",
   },
   {
-    title: "Engineering Quality",
-    icon: CheckIcon,
-    tools: [
-      "System Design",
-      "Performance Budgets",
-      "SLOs",
-      "Security Reviews",
-      "Load Testing",
-      "Architecture Reviews",
-      "Release Controls",
-      "Automated QA",
-    ],
+    q: "What happens after launch?",
+    a: "We monitor the launch, resolve anything that comes up and remain available for updates and new features. Ongoing support is tailored to what your business needs.",
   },
 ];
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Binary Studio Capabilities",
-  description:
-    "Multi-domain engineering services covering full stack, data systems, AI/ML, mobile, and DevOps.",
-  url: `${siteUrl}/capabilities`,
-  serviceType: stackMatrix.map((group) => group.title),
-  areaServed: "Global",
-  provider: {
-    "@id": `${siteUrl}/#organization`,
-  },
+  "@graph": [
+    {
+      "@type": "Service",
+      name: "Web design and development",
+      provider: { "@id": `${site.url}/#organization` },
+      areaServed: "Worldwide",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Services",
+        itemListElement: services.map((service) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: service.title, description: service.summary },
+        })),
+      },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: { "@type": "Answer", text: faq.a },
+      })),
+    },
+  ],
 };
-const jsonLdScript = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
-const executionModel = [
-  "Requirements and system context mapping",
-  "Architecture blueprint and implementation strategy",
-  "Production-grade development with review gates",
-  "Performance and reliability hardening",
-  "Deployment, observability, and iteration support",
-];
-
-export default function CapabilitiesPage() {
+export default function ServicesPage() {
   return (
-    <section className="py-4 md:py-8">
+    <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdScript }}
+        dangerouslySetInnerHTML={jsonLdScript([jsonLd, breadcrumbJsonLd([{ name: "Services", path: "/capabilities/" }])])}
       />
-      <Reveal>
-        <p className="font-heading text-xs uppercase tracking-[0.22em] text-secondaryText">Capabilities</p>
-        <h1 className="mt-4 max-w-5xl font-heading text-[clamp(2rem,5vw,3.8rem)] leading-[1.08] tracking-tight text-primaryText">
-          Multi-domain engineering.
-          <br />
-          One production-grade system mindset.
-        </h1>
-        <p className="mt-5 max-w-3xl text-base text-secondaryText sm:text-lg">
-          From full stack web to AI/ML, data, and Android systems, Binary Studio delivers architecture-led builds designed for speed, scale, and reliability.
-        </p>
-      </Reveal>
 
-      <div className="mt-10 grid gap-4 md:mt-14 lg:grid-cols-3">
-        {philosophy.map((item, index) => (
-          <Reveal key={item.title} delay={index * 0.06}>
-            <article className="soft-card surface rounded-3xl p-6">
-              <item.icon className="mb-4" />
-              <h2 className="font-heading text-xl tracking-tight text-primaryText">{item.title}</h2>
-              <p className="mt-2 text-sm text-secondaryText">{item.detail}</p>
-            </article>
+      <PageIntro eyebrow="Services" title="What we build, and how.">
+        From a company website to the software your team relies on every day. Planned, designed
+        and built by one studio that answers for all of it.
+      </PageIntro>
+
+      <section aria-label="Services" className="container-page">
+        {services.map((service, i) => (
+          <Reveal
+            key={service.slug}
+            as="article"
+            id={service.slug}
+            className="grid scroll-mt-28 gap-8 border-t border-line py-14 md:grid-cols-12 md:py-20"
+          >
+            <div className="md:col-span-5">
+              <p className="meta">{String(i + 1).padStart(2, "0")}</p>
+              <h2 className="heading text-h3 mt-5 md:text-[2.75rem]">{service.title}</h2>
+            </div>
+            <div className="md:col-span-6 md:col-start-7">
+              <p className="text-lg leading-relaxed">{service.detail}</p>
+              <ul className="mt-10 grid gap-x-8 sm:grid-cols-2">
+                {service.includes.map((item) => (
+                  <li key={item} className="flex gap-3 border-t border-line py-3.5 text-muted">
+                    <Check className="mt-1 h-4 w-4 flex-none text-signal" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Reveal>
         ))}
-      </div>
+      </section>
 
-      <Reveal delay={0.14} className="mt-8 lg:mt-10">
-        <article className="system-panel rounded-3xl p-6 sm:p-8">
-          <p className="font-heading text-xs uppercase tracking-[0.18em] text-secondaryText">Technology Stack Matrix</p>
-          <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {stackMatrix.map((group, index) => (
-              <Reveal key={group.title} delay={0.04 * index}>
-                <section className="rounded-2xl border border-black/8 bg-white/75 p-4">
-                  <group.icon className="mb-3" />
-                  <h3 className="font-heading text-sm uppercase tracking-[0.14em] text-primaryText">{group.title}</h3>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {group.tools.map((item) => (
-                      <span key={item} className="data-chip rounded-full px-3 py-1.5 text-xs text-primaryText">
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </section>
+      <section aria-labelledby="principles-heading" className="section mt-[calc(var(--section)*0.5)] bg-night text-paper">
+        <div className="container-page">
+          <Reveal className="max-w-4xl">
+            <p className="eyebrow !text-night-muted">How we work</p>
+            <h2 id="principles-heading" className="heading text-h2 mt-5">
+              Standards we hold on every project.
+            </h2>
+          </Reveal>
+          <div className="mt-16 grid gap-12 md:mt-24 md:grid-cols-3 md:gap-8">
+            {principles.map((item, i) => (
+              <Reveal key={item.title} delay={i * 100} className="border-t border-night-line pt-8">
+                <span className="meta !text-signal-bright">0{i + 1}</span>
+                <h3 className="title mt-6 text-xl">{item.title}</h3>
+                <p className="mt-3 leading-relaxed text-night-muted">{item.body}</p>
               </Reveal>
             ))}
           </div>
-        </article>
-      </Reveal>
+        </div>
+      </section>
 
-      <div className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-12">
-        <Reveal className="lg:col-span-8">
-          <article className="surface rounded-3xl p-6 sm:p-8">
-            <p className="font-heading text-xs uppercase tracking-[0.18em] text-secondaryText">Execution Model</p>
-            <ul className="mt-4 space-y-3">
-              {executionModel.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-sm text-primaryText sm:text-base">
-                  <span className="section-title-dot mt-2 h-1.5 w-1.5 rounded-full bg-accent" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
-        </Reveal>
-
-        <Reveal delay={0.08} className="lg:col-span-4">
-          <article className="surface rounded-3xl p-6 sm:p-8">
-            <p className="font-heading text-xs uppercase tracking-[0.18em] text-secondaryText">Next Step</p>
-            <h2 className="mt-3 font-heading text-2xl tracking-tight text-primaryText">Discuss your system goals.</h2>
-            <p className="mt-3 text-sm text-secondaryText sm:text-base">
-              Share your current architecture and target outcomes. Get a concise technical direction in the first response.
+      <section aria-labelledby="stack-heading" className="container-page section">
+        <div className="grid gap-12 md:grid-cols-12">
+          <Reveal className="md:col-span-5">
+            <p className="eyebrow">Tools</p>
+            <h2 id="stack-heading" className="heading text-h2 mt-5">
+              Proven, mainstream technology.
+            </h2>
+            <p className="lede mt-6 max-w-md">
+              Chosen for stability and a deep talent pool, so your product is easy to maintain and grow. Never for novelty.
             </p>
-            <Link
-              href="/contact"
-              className="button-glow mt-6 inline-flex min-h-11 items-center justify-center rounded-full border border-accent/20 bg-accent px-5 text-sm font-medium text-white transition hover:bg-accent/95"
-            >
-              Start a Conversation
-            </Link>
-          </article>
-        </Reveal>
-      </div>
-    </section>
+          </Reveal>
+          <dl className="border-b border-line md:col-span-6 md:col-start-7">
+            {stack.map((row) => (
+              <Reveal key={row.group} className="grid gap-3 border-t border-line py-7 sm:grid-cols-[9rem_1fr]">
+                <dt className="meta pt-1">{row.group}</dt>
+                <dd className="text-lg leading-relaxed">{row.items.join(", ")}</dd>
+              </Reveal>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-heading" className="container-page">
+        <div className="grid gap-12 md:grid-cols-12">
+          <Reveal className="md:col-span-5">
+            <p className="eyebrow">FAQ</p>
+            <h2 id="faq-heading" className="heading text-h2 mt-5">
+              Common questions.
+            </h2>
+          </Reveal>
+          <div className="border-b border-line md:col-span-6 md:col-start-7">
+            {faqs.map((faq) => (
+              <Reveal key={faq.q}>
+                <details className="faq group border-t border-line">
+                  <summary className="flex items-center justify-between gap-6 py-6 text-lg font-medium transition-colors duration-300 hover:text-muted">
+                    {faq.q}
+                    <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line-strong transition-colors duration-300 group-open:border-ink group-open:bg-ink group-open:text-paper">
+                      <Plus className="faq-icon h-4 w-4" />
+                    </span>
+                  </summary>
+                  <p className="max-w-xl pb-8 pr-12 leading-relaxed text-muted">{faq.a}</p>
+                </details>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaSection />
+    </>
   );
 }

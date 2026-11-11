@@ -1,224 +1,280 @@
-import Link from "next/link";
-import { LogoMark } from "@/components/brand/logo";
+import type { Metadata } from "next";
+import type { CSSProperties } from "react";
+import { CtaSection } from "@/components/cta-section";
+import { Magnetic } from "@/components/motion/magnetic";
+import { TransitionLink } from "@/components/motion/transition-link";
+import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
-import {
-  PerformanceIcon,
-  ScaleIcon,
-  ShieldIcon,
-  WorkflowIcon,
-} from "@/components/system-icons";
+import { CountUp } from "@/components/showcase/count-up";
+import { HeroReel } from "@/components/showcase/hero-reel";
+import { LoadReadout } from "@/components/showcase/load-readout";
+import { ProjectIndex } from "@/components/showcase/project-index";
+import { WordReveal } from "@/components/showcase/word-reveal";
+import { ArrowRight, ArrowUpRight } from "@/components/ui/icons";
+import { Roll } from "@/components/ui/roll";
+import { projects } from "@/lib/projects";
+import { services } from "@/lib/services";
+import { site, stats } from "@/lib/site";
 
-const proofSignals = [
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const process = [
   {
-    value: "<120ms",
-    label: "P95 Response Latency",
-    icon: PerformanceIcon,
+    title: "A proper first conversation",
+    body: "We start with the business, not the website: who it serves, what it must do and how we’ll measure success.",
   },
   {
-    value: "99.95%",
-    label: "Uptime Reliability",
-    icon: ShieldIcon,
+    title: "A clear, written plan",
+    body: "What we’ll build, how long it will take and what it will cost, agreed before any work starts.",
   },
   {
-    value: "10x",
-    label: "Scale Headroom",
-    icon: ScaleIcon,
+    title: "Built in the open",
+    body: "Regular check-ins and a working preview you can click through as it takes shape. No surprises at the end.",
+  },
+  {
+    title: "Launch, then look after it",
+    body: "We handle the launch, verify everything in production and stay available for fixes and improvements.",
   },
 ];
 
-const trustPillars = [
-  {
-    title: "Clear Senior Direction",
-    detail: "Each engagement is led with practical technical judgment and decisive execution.",
-    icon: WorkflowIcon,
-  },
-  {
-    title: "Built for Growth",
-    detail: "Systems are designed for performance now and structured to scale as demand increases.",
-    icon: ScaleIcon,
-  },
-  {
-    title: "Reliable Delivery",
-    detail: "Strong quality standards, clean handoff, and dependable outcomes clients can trust.",
-    icon: ShieldIcon,
-  },
-];
+const heroLines = ["Websites and", "software, built", "properly."];
 
-const heroTrustSignals = [
-  {
-    value: "20+",
-    label: "Projects Delivered",
-  },
-  {
-    value: "15+",
-    label: "Client Engagements",
-  },
-  {
-    value: "<24h",
-    label: "First Technical Response",
-  },
-];
+const founderNote =
+  "When you hire Binary Studio, you work with me directly. I scope the project, I write the code and I answer your emails. There are no account managers in the middle, and nothing ships until I’d put my name on it.";
 
-const heroCapabilities = ["Web Apps", "Mobile Apps", "AI Systems", "Custom Software"];
+export default function HomePage() {
+  const reel = projects.map(({ slug, title, client, category, image, imageAlt, tone }) => ({
+    slug,
+    title,
+    client,
+    category,
+    image,
+    imageAlt,
+    tone,
+  }));
 
-export default function Home() {
   return (
     <>
-      <section className="home-hero relative flex min-h-[68vh] flex-col justify-center">
-        <div className="home-hero__mark pointer-events-none absolute right-4 top-8 opacity-[0.14] sm:right-6 sm:top-10 sm:opacity-[0.12] lg:right-6 lg:top-1/2 lg:-translate-y-1/2 lg:opacity-[0.11]">
-          <LogoMark className="h-24 w-24 sm:h-32 sm:w-32 lg:h-64 lg:w-64" title="Binary Studio watermark" />
+      {/* ---------- Hero ---------- */}
+      <section className="container-page pb-14 pt-10 md:pb-20 md:pt-16">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 motion-safe:animate-fade-in">
+          <p className="eyebrow">Web design &amp; development studio</p>
+          <LoadReadout />
         </div>
 
-        <div className="relative z-10">
-          <Reveal>
-            <p className="home-hero__eyebrow mb-4 font-heading text-xs uppercase tracking-[0.22em] text-secondaryText">
-              Founder-Led Engineering Studio
-            </p>
-          </Reveal>
+        <h1 className="display text-hero mt-10 md:mt-14" aria-label="Websites and software, built properly.">
+          {heroLines.map((line, i) => (
+            <span key={line} className="mask-line" style={{ "--line": i } as CSSProperties} aria-hidden>
+              <span>{i === 2 ? <span className="text-faint">{line}</span> : line}</span>
+            </span>
+          ))}
+        </h1>
 
-          <Reveal delay={0.05}>
-            <h1 className="home-hero__title max-w-4xl font-heading text-[clamp(2.2rem,6vw,4.8rem)] leading-[1.05] tracking-tight text-primaryText">
-              Engineered Systems.
-              <br />
-              Built to Scale.
-            </h1>
-          </Reveal>
-
-          <Reveal delay={0.12}>
-            <p className="home-hero__trustline mt-8 max-w-2xl font-heading text-sm uppercase tracking-[0.12em] text-secondaryText sm:text-base">
-              Trusted by founders building scalable products
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.16} className="mt-5 max-w-3xl">
-            <ul className="hidden flex-wrap gap-2.5 sm:flex">
-              {heroCapabilities.map((item) => (
-                <li key={item} className="data-chip rounded-full px-4 py-2 text-sm font-medium text-primaryText">
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            <div className="home-hero__capabilities-mobile sm:hidden">
-              {heroCapabilities.map((item) => (
-                <span key={item} className="home-hero__capability-badge">
-                  {item}
-                </span>
-              ))}
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.2} className="home-hero__actions mt-10 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/work"
-              className="button-glow inline-flex min-h-11 items-center justify-center rounded-full border border-accent/20 bg-accent px-6 text-sm font-medium text-white transition hover:bg-accent/95"
-            >
-              View Work
-            </Link>
-            <Link
-              href="/contact"
-              className="home-hero__secondary-cta button-glow inline-flex min-h-11 items-center justify-center rounded-full border border-black/10 bg-white/75 px-6 text-sm font-medium text-primaryText transition hover:border-accent/40"
-            >
-              Start Your Project
-            </Link>
-          </Reveal>
-
-          <Reveal delay={0.26} className="home-hero__metrics-wrap mt-8 max-w-4xl">
-            <div className="hero-metric-strip home-hero__metrics">
-              {heroTrustSignals.map((item) => (
-                <div key={item.label} className="hero-metric-strip__item">
-                  <p className="hero-metric-strip__value">{item.value}</p>
-                  <p className="hero-metric-strip__label">{item.label}</p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+        <div
+          className="mt-12 grid gap-8 md:mt-16 md:grid-cols-12 md:items-end motion-safe:animate-fade-up"
+          style={{ animationDelay: "450ms" }}
+        >
+          <p className="lede max-w-lg md:col-span-6">
+            We design and engineer websites, web apps and online stores that load fast, read
+            clearly and hold up in real use. One studio, accountable from first call to launch.
+          </p>
+          <div className="flex flex-wrap gap-3 md:col-span-6 md:justify-end">
+            <Magnetic>
+              <TransitionLink href="/contact" className="btn btn-primary">
+                <Roll>Start a project</Roll> <ArrowRight />
+              </TransitionLink>
+            </Magnetic>
+            <TransitionLink href="/work" className="btn btn-secondary">
+              <Roll>See the work</Roll>
+            </TransitionLink>
+          </div>
         </div>
       </section>
 
-      <div className="my-10 border-t border-black/10 md:my-14" />
+      {/* ---------- Showcase reel ---------- */}
+      <section aria-label="Featured work" className="container-page motion-safe:animate-fade-up" style={{ animationDelay: "600ms" }}>
+        <HeroReel projects={reel} />
+      </section>
 
-      <section className="py-12 md:py-16">
-        <Reveal>
-          <p className="font-heading text-xs uppercase tracking-[0.22em] text-secondaryText">
-            <span className="section-title-dot mr-2 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" />
-            Why Clients Choose Binary Studio
-          </p>
-          <h2 className="mt-3 max-w-4xl font-heading text-[clamp(1.6rem,4.2vw,2.8rem)] leading-[1.12] tracking-tight text-primaryText">
-            Premium execution, clear communication, and outcomes that hold in production.
-          </h2>
+      {/* ---------- Selected work ---------- */}
+      <section aria-labelledby="work-heading" className="container-page section">
+        <Reveal className="grid gap-6 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7">
+            <p className="eyebrow">Selected work</p>
+            <h2 id="work-heading" className="heading text-h2 mt-5">
+              Recent work.
+            </h2>
+          </div>
+          <div className="md:col-span-4 md:col-start-9 md:text-right">
+            <p className="text-muted">
+              Read how each project came together, then open the live site and judge the
+              work for yourself.
+            </p>
+          </div>
         </Reveal>
 
-        <div className="mt-6 grid gap-4 lg:grid-cols-3">
-          {trustPillars.map((item, index) => (
-            <Reveal key={item.title} delay={index * 0.06}>
-              <article className="soft-card surface rounded-3xl p-5 sm:p-6">
-                <item.icon className="mb-4" />
-                <p className="font-heading text-xl tracking-tight text-primaryText">{item.title}</p>
-                <p className="mt-2 text-sm text-secondaryText">{item.detail}</p>
-              </article>
+        <Reveal className="mt-14 hidden md:mt-20 lg:block">
+          <ProjectIndex projects={projects} />
+        </Reveal>
+
+        <div className="mt-12 grid gap-14 lg:hidden">
+          {projects.slice(1, 4).map((project, i) => (
+            <Reveal key={project.slug}>
+              <ProjectCard project={project} index={i + 1} />
             </Reveal>
           ))}
         </div>
 
-        <Reveal delay={0.12} className="mt-6">
-          <article className="rounded-3xl border border-accent/14 bg-[linear-gradient(145deg,rgba(79,70,229,0.08),rgba(255,255,255,0.94))] p-6 sm:p-8">
-            <p className="font-heading text-xs uppercase tracking-[0.18em] text-secondaryText">Confidential Projects</p>
-            <p className="mt-3 max-w-4xl text-sm text-secondaryText sm:text-base">
-              Much of our work is private. We&apos;ve shipped systems across fintech, internal tools, and enterprise platforms that cannot be publicly disclosed.
-              The same standards are applied to every engagement.
-            </p>
-          </article>
+        <Reveal className="mt-12 lg:mt-14">
+          <TransitionLink href="/work" className="btn btn-secondary">
+            <Roll>All case studies</Roll> <ArrowRight />
+          </TransitionLink>
         </Reveal>
       </section>
 
-      <section className="border-t border-black/6 py-12 md:py-16">
-        <div className="grid gap-4 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
-            <article className="surface rounded-3xl p-6 sm:p-8">
-              <p className="font-heading text-xs uppercase tracking-[0.18em] text-secondaryText">Performance Snapshot</p>
-              <div className="mt-5 grid gap-4 sm:grid-cols-3">
-                {proofSignals.map((signal) => {
-                  const Icon = signal.icon;
-                  return (
-                    <div key={signal.label} className="rounded-2xl border border-black/8 bg-white/75 p-4">
-                      <Icon className="mb-3" />
-                      <p className="font-heading text-2xl tracking-tight text-primaryText">{signal.value}</p>
-                      <p className="mt-2 text-sm text-secondaryText">{signal.label}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </article>
+      {/* ---------- Numbers ---------- */}
+      <section aria-label="Studio at a glance" className="container-page">
+        <dl className="grid grid-cols-2 border-y border-line lg:grid-cols-4">
+          {stats.map((stat, i) => (
+            <Reveal
+              key={stat.label}
+              delay={i * 90}
+              className={`flex flex-col justify-between gap-10 py-8 md:py-12 ${
+                i % 2 === 1 ? "border-l border-line pl-5 md:pl-8" : "pr-5"
+              } ${i > 1 ? "border-t border-line lg:border-t-0" : ""} ${
+                i === 2 ? "lg:border-l lg:pl-8" : ""
+              }`}
+            >
+              <dt className="meta">{stat.label}</dt>
+              <dd className="display text-[clamp(3rem,6.5vw,6rem)]">
+                <CountUp value={stat.value} />
+                {"unit" in stat && (
+                  <span className="ml-2 font-sans text-base font-normal tracking-normal text-muted">
+                    {stat.unit}
+                  </span>
+                )}
+              </dd>
+            </Reveal>
+          ))}
+        </dl>
+      </section>
+
+      {/* ---------- Services ---------- */}
+      <section aria-labelledby="services-heading" className="container-page section">
+        <div className="grid gap-12 md:grid-cols-12">
+          <Reveal className="md:col-span-5 md:sticky md:top-32 md:self-start">
+            <p className="eyebrow">What we do</p>
+            <h2 id="services-heading" className="heading text-h2 mt-5">
+              One studio, start to finish.
+            </h2>
+            <p className="lede mt-6 max-w-md">
+              Strategy, design, engineering and launch under one roof. One team, fully
+              responsible for the result.
+            </p>
+            <TransitionLink href="/capabilities" className="btn btn-secondary mt-10">
+              <Roll>Services in detail</Roll> <ArrowRight />
+            </TransitionLink>
           </Reveal>
 
-          <Reveal delay={0.08} className="lg:col-span-5">
-            <article className="surface rounded-3xl p-6 sm:p-8">
-              <p className="font-heading text-xs uppercase tracking-[0.18em] text-secondaryText">Start With Confidence</p>
-              <h3 className="mt-3 font-heading text-2xl leading-tight tracking-tight text-primaryText">
-                See selected case studies or discuss your build directly.
-              </h3>
-              <p className="mt-3 text-sm text-secondaryText sm:text-base">
-                Get a practical recommendation, technical direction, and a clear execution path for your product.
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href="/work"
-                  className="button-glow inline-flex min-h-11 items-center justify-center rounded-full border border-accent/20 bg-accent px-6 text-sm font-medium text-white transition hover:bg-accent/95"
+          <ol className="border-b border-line md:col-span-6 md:col-start-7">
+            {services.map((service, i) => (
+              <Reveal as="li" key={service.slug} delay={i * 70} className="border-t border-line">
+                <TransitionLink
+                  href={`/capabilities#${service.slug}`}
+                  className="group grid grid-cols-[3rem_1fr_auto] gap-4 py-8 md:py-10"
                 >
-                  View Case Studies
-                </Link>
-                <Link
-                  href="/contact"
-                  className="button-glow inline-flex min-h-11 items-center justify-center rounded-full border border-black/10 bg-white/75 px-6 text-sm font-medium text-primaryText transition hover:border-accent/40"
-                >
-                  Start a Conversation
-                </Link>
-              </div>
-            </article>
-          </Reveal>
+                  <span className="meta pt-2">{String(i + 1).padStart(2, "0")}</span>
+                  <span>
+                    <span className="title block text-2xl transition-transform duration-700 ease-[var(--ease-soft)] group-hover:translate-x-2 md:text-[1.75rem]">
+                      {service.title}
+                    </span>
+                    <span className="mt-3 block max-w-md text-muted">{service.summary}</span>
+                  </span>
+                  <ArrowUpRight className="mt-2 h-5 w-5 text-faint transition-all duration-500 ease-[var(--ease-soft)] group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-ink" />
+                </TransitionLink>
+              </Reveal>
+            ))}
+          </ol>
         </div>
       </section>
+
+      {/* ---------- Process ---------- */}
+      <section aria-labelledby="process-heading" className="section bg-night text-paper">
+        <div className="container-page">
+          <Reveal className="grid gap-8 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-7">
+              <p className="eyebrow !text-night-muted">How a project runs</p>
+              <h2 id="process-heading" className="heading text-h2 mt-5">
+                A clear process, from first call to launch.
+              </h2>
+            </div>
+            <p className="lede !text-night-muted md:col-span-4 md:col-start-9">
+              Most projects take one to six weeks. At every stage you know what’s done, what’s
+              next and who is responsible.
+            </p>
+          </Reveal>
+
+          <div className="relative mt-16 md:mt-24">
+            <div aria-hidden className="absolute inset-x-0 top-0 hidden h-px bg-night-line md:block">
+              <div className="scroll-rail h-full bg-signal-bright" />
+            </div>
+            <ol className="grid gap-12 md:grid-cols-4 md:gap-8">
+              {process.map((step, i) => (
+                <Reveal as="li" key={step.title} delay={i * 100} className="border-t border-night-line pt-6 md:border-t-0 md:pt-10">
+                  <span className="meta !text-signal-bright">0{i + 1}</span>
+                  <h3 className="title mt-6 text-xl md:mt-10">{step.title}</h3>
+                  <p className="mt-3 leading-relaxed text-night-muted">{step.body}</p>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Founder ---------- */}
+      <section aria-labelledby="founder-heading" className="container-page section">
+        <div className="grid gap-10 md:grid-cols-12">
+          <Reveal className="md:col-span-3">
+            <p id="founder-heading" className="eyebrow">
+              Who you’ll work with
+            </p>
+          </Reveal>
+          <div className="md:col-span-9">
+            <blockquote>
+              <WordReveal
+                text={`“${founderNote}”`}
+                className="heading text-[clamp(1.75rem,3.6vw,3.25rem)] !leading-[1.12]"
+              />
+              <Reveal as="footer" className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-6">
+                <div className="flex items-center gap-4">
+                  <span
+                    aria-hidden
+                    className="grid h-12 w-12 place-items-center rounded-full bg-ink font-medium text-paper"
+                  >
+                    RS
+                  </span>
+                  <div>
+                    <p className="font-medium">{site.founder.name}</p>
+                    <p className="text-muted">{site.founder.role}</p>
+                  </div>
+                </div>
+                <a
+                  href={site.founder.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-sm"
+                >
+                  <Roll>Connect on LinkedIn</Roll> <ArrowUpRight />
+                </a>
+              </Reveal>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <CtaSection />
     </>
   );
 }
