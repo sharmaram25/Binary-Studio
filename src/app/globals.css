@@ -80,6 +80,18 @@
     color: var(--color-paper);
   }
 
+  /* Browser surfaces take the palette instead of shipping defaults. */
+  html {
+    accent-color: var(--color-signal);
+    caret-color: var(--color-signal);
+    scrollbar-color: rgb(18 18 17 / 0.28) transparent;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
   h1,
   h2,
   h3 {
@@ -132,7 +144,7 @@
     font-family: var(--font-display);
     font-weight: 700;
     font-stretch: 112%;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.04em;
     line-height: 0.92;
   }
 
@@ -203,6 +215,7 @@
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
     color: var(--color-muted);
   }
 
@@ -245,7 +258,7 @@
     transition:
       color 450ms var(--ease-soft),
       border-color 450ms var(--ease-soft),
-      transform 450ms var(--ease-soft);
+      transform 160ms var(--ease-soft);
   }
 
   /* Fill rises from the bottom on hover. */
@@ -259,10 +272,6 @@
     transition: transform 550ms var(--ease-soft);
   }
 
-  .btn:hover::before {
-    transform: translateY(0);
-  }
-
   .btn:active {
     transform: scale(0.97);
   }
@@ -270,10 +279,6 @@
   .btn svg {
     flex: none;
     transition: transform 450ms var(--ease-soft);
-  }
-
-  .btn:hover svg {
-    transform: translateX(3px);
   }
 
   .btn-primary {
@@ -285,10 +290,6 @@
     background: var(--color-signal-bright);
   }
 
-  .btn-primary:hover {
-    color: var(--color-ink);
-  }
-
   .btn-secondary {
     border-color: var(--color-line-strong);
     color: var(--color-ink);
@@ -296,11 +297,6 @@
 
   .btn-secondary::before {
     background: var(--color-ink);
-  }
-
-  .btn-secondary:hover {
-    border-color: var(--color-ink);
-    color: var(--color-paper);
   }
 
   .btn-light {
@@ -321,9 +317,46 @@
     background: var(--color-paper);
   }
 
-  .btn-ghost-light:hover {
+  /* Hover fills only for real pointers: on touch a tap would leave them stuck on. */
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover::before {
+      transform: translateY(0);
+    }
+
+    .btn:hover svg {
+      transform: translateX(3px);
+    }
+
+    .btn-primary:hover,
+    .btn-light:hover {
+      color: var(--color-ink);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-ink);
+      color: var(--color-paper);
+    }
+
+    .btn-ghost-light:hover {
+      color: var(--color-ink);
+      border-color: var(--color-paper);
+    }
+  }
+
+  /* Keyboard focus gets the same filled state as hover. */
+  .btn:focus-visible::before {
+    transform: translateY(0);
+  }
+
+  .btn-primary:focus-visible,
+  .btn-light:focus-visible,
+  .btn-ghost-light:focus-visible {
     color: var(--color-ink);
-    border-color: var(--color-paper);
+  }
+
+  .btn-secondary:focus-visible {
+    border-color: var(--color-ink);
+    color: var(--color-paper);
   }
 
   .btn-sm {
@@ -358,9 +391,11 @@
     transition: transform 550ms var(--ease-soft);
   }
 
-  :is(a, button):hover .roll > span,
-  :is(a, button):hover .roll::after {
-    transform: translateY(-100%);
+  @media (hover: hover) and (pointer: fine) {
+    :is(a, button):hover .roll > span,
+    :is(a, button):hover .roll::after {
+      transform: translateY(-100%);
+    }
   }
 
   /* ---- Links ---- */
@@ -415,8 +450,10 @@
     transition: transform 1.2s var(--ease-soft);
   }
 
-  .group:hover .shot-frame img {
-    transform: scale(1.035);
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .shot-frame img {
+      transform: scale(1.035);
+    }
   }
 
   /* ---- Forms ---- */
@@ -577,6 +614,40 @@
       animation-timeline: view();
       animation-range: entry 60% cover 60%;
     }
+  }
+
+  /* Process steps share the rail's timeline, so step n lights up as the rail
+     reaches it. Desktop only: on phones the steps stack and the rail is hidden. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
+    .process {
+      timeline-scope: --process;
+    }
+
+    .process-track {
+      view-timeline-name: --process;
+    }
+
+    .process .scroll-rail {
+      animation-timeline: --process;
+      animation-range: cover 12% cover 52%;
+    }
+
+    .process-step {
+      animation: step-on linear both;
+      animation-timeline: --process;
+      animation-range: cover calc(12% + var(--i, 0) * 10%) cover calc(20% + var(--i, 0) * 10%);
+    }
+  }
+}
+
+@keyframes step-on {
+  from {
+    opacity: 0.3;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 

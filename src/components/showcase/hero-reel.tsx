@@ -21,7 +21,24 @@ export function HeroReel({ projects }: HeroReelProps) {
   const [hovering, setHovering] = useState(false);
   const [offscreen, setOffscreen] = useState(false);
   const [autoplay, setAutoplay] = useState(false);
+  // Only the first frame loads with the page. The rest are fetched once the page
+  // has finished loading, so they never compete with the hero image for bandwidth.
+  const [primed, setPrimed] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let idle = 0;
+    const prime = () => {
+      const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
+      idle = ric(() => setPrimed(true));
+    };
+    if (document.readyState === "complete") prime();
+    else window.addEventListener("load", prime, { once: true });
+    return () => {
+      window.removeEventListener("load", prime);
+      window.cancelIdleCallback?.(idle);
+    };
+  }, []);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -41,7 +58,8 @@ export function HeroReel({ projects }: HeroReelProps) {
     };
   }, []);
 
-  const paused = !autoplay || hovering || offscreen;
+  // Hold the reel on frame one until the other frames are on their way.
+  const paused = !autoplay || !primed || hovering || offscreen;
   const current = projects[active];
   const next = () => setActive((i) => (i + 1) % projects.length);
 
@@ -64,25 +82,27 @@ export function HeroReel({ projects }: HeroReelProps) {
         >
           <div className="absolute inset-3 sm:inset-6 md:inset-x-[7%] md:inset-y-[8%]">
             <div className="shot-frame">
-              {projects.map((project, i) => (
-                <Image
-                  key={project.slug}
-                  src={project.image}
-                  alt={i === active ? project.imageAlt : ""}
-                  aria-hidden={i !== active}
-                  fill
-                  preload={i === 0}
-                  loading={i === 0 ? undefined : "eager"}
-                  sizes="(min-width: 1408px) 1100px, 92vw"
-                  className={`object-cover object-top transition-[opacity,scale] duration-[1200ms] ease-[var(--ease-soft)] ${
-                    i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
-                  }`}
-                />
-              ))}
+              {projects.map((project, i) =>
+                i === 0 || primed || i === active ? (
+                  <Image
+                    key={project.slug}
+                    src={project.image}
+                    alt={i === active ? project.imageAlt : ""}
+                    aria-hidden={i !== active}
+                    fill
+                    preload={i === 0}
+                    fetchPriority={i === 0 ? "high" : "low"}
+                    sizes="(min-width: 1408px) 1100px, 92vw"
+                    className={`object-cover object-top transition-[opacity,scale] duration-[1200ms] ease-[var(--ease-soft)] ${
+                      i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
+                    }`}
+                  />
+                ) : null,
+              )}
             </div>
           </div>
 
-          <span className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-paper/90 px-3.5 py-2 text-[0.8125rem] font-medium opacity-0 backdrop-blur transition-all duration-500 ease-[var(--ease-soft)] group-hover:opacity-100 group-focus-visible:opacity-100 sm:right-6 sm:top-6 md:translate-y-1 md:group-hover:translate-y-0">
+          <span className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-paper/90 px-3.5 py-2 text-[0.8125rem] font-medium opacity-0 backdrop-blur transition-[opacity,translate] duration-500 ease-[var(--ease-soft)] group-hover:opacity-100 group-focus-visible:opacity-100 sm:right-6 sm:top-6 md:translate-y-1 md:group-hover:translate-y-0">
             View case study <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
         </div>
@@ -107,7 +127,7 @@ export function HeroReel({ projects }: HeroReelProps) {
               onClick={() => setActive(i)}
               aria-label={`Show ${project.client}`}
               aria-current={i === active ? "true" : undefined}
-              className="group/seg relative h-8 w-9 sm:w-12"
+              className="group/seg relative h-11 w-10 sm:h-8 sm:w-12"
             >
               <span className="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 overflow-hidden rounded-full bg-line-strong transition-colors group-hover/seg:bg-faint">
                 {i === active && (

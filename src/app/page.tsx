@@ -102,8 +102,7 @@ export default function HomePage() {
       <section aria-labelledby="work-heading" className="container-page section">
         <Reveal className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <p className="eyebrow">Selected work</p>
-            <h2 id="work-heading" className="heading text-h2 mt-5">
+            <h2 id="work-heading" className="heading text-h2">
               Recent work.
             </h2>
           </div>
@@ -165,8 +164,7 @@ export default function HomePage() {
       <section aria-labelledby="services-heading" className="container-page section">
         <div className="grid gap-12 md:grid-cols-12">
           <Reveal className="md:col-span-5 md:sticky md:top-32 md:self-start">
-            <p className="eyebrow">What we do</p>
-            <h2 id="services-heading" className="heading text-h2 mt-5">
+            <h2 id="services-heading" className="heading text-h2">
               One studio, start to finish.
             </h2>
             <p className="lede mt-6 max-w-md">
@@ -183,16 +181,15 @@ export default function HomePage() {
               <Reveal as="li" key={service.slug} delay={i * 70} className="border-t border-line">
                 <TransitionLink
                   href={`/capabilities#${service.slug}`}
-                  className="group grid grid-cols-[3rem_1fr_auto] gap-4 py-8 md:py-10"
+                  className="group grid grid-cols-[1fr_auto] gap-6 py-8 md:py-10"
                 >
-                  <span className="meta pt-2">{String(i + 1).padStart(2, "0")}</span>
                   <span>
                     <span className="title block text-2xl transition-transform duration-700 ease-[var(--ease-soft)] group-hover:translate-x-2 md:text-[1.75rem]">
                       {service.title}
                     </span>
                     <span className="mt-3 block max-w-md text-muted">{service.summary}</span>
                   </span>
-                  <ArrowUpRight className="mt-2 h-5 w-5 text-faint transition-all duration-500 ease-[var(--ease-soft)] group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-ink" />
+                  <ArrowUpRight className="mt-2 h-5 w-5 text-faint transition-[color,translate] duration-500 ease-[var(--ease-soft)] group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-ink" />
                 </TransitionLink>
               </Reveal>
             ))}
@@ -205,8 +202,7 @@ export default function HomePage() {
         <div className="container-page">
           <Reveal className="grid gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <p className="eyebrow !text-night-muted">How a project runs</p>
-              <h2 id="process-heading" className="heading text-h2 mt-5">
+              <h2 id="process-heading" className="heading text-h2">
                 A clear process, from first call to launch.
               </h2>
             </div>
@@ -216,16 +212,20 @@ export default function HomePage() {
             </p>
           </Reveal>
 
-          <div className="relative mt-16 md:mt-24">
-            <div aria-hidden className="absolute inset-x-0 top-0 hidden h-px bg-night-line md:block">
+          {/* The rail draws across as the section scrolls up, and each step comes up
+              to full strength as the rail reaches it (see .process in globals.css). */}
+          <div className="process relative mt-16 md:mt-24">
+            <div aria-hidden className="process-track absolute inset-x-0 top-0 hidden h-px bg-night-line md:block">
               <div className="scroll-rail h-full bg-signal-bright" />
             </div>
             <ol className="grid gap-12 md:grid-cols-4 md:gap-8">
               {process.map((step, i) => (
                 <Reveal as="li" key={step.title} delay={i * 100} className="border-t border-night-line pt-6 md:border-t-0 md:pt-10">
-                  <span className="meta !text-signal-bright">0{i + 1}</span>
-                  <h3 className="title mt-6 text-xl md:mt-10">{step.title}</h3>
-                  <p className="mt-3 leading-relaxed text-night-muted">{step.body}</p>
+                  <div className="process-step" style={{ "--i": i } as CSSProperties}>
+                    <span className="meta !text-signal-bright">0{i + 1}</span>
+                    <h3 className="title mt-6 text-xl md:mt-10">{step.title}</h3>
+                    <p className="mt-3 leading-relaxed text-night-muted">{step.body}</p>
+                  </div>
                 </Reveal>
               ))}
             </ol>

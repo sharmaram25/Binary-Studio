@@ -80,7 +80,7 @@ export function ProjectIndex({ projects }: ProjectIndexProps) {
                 <span className="meta hidden xl:inline">{project.timeline}</span>
                 <span
                   aria-hidden
-                  className="grid h-11 w-11 place-items-center rounded-full border border-line-strong transition-all duration-500 ease-[var(--ease-soft)] group-hover:border-ink group-hover:bg-ink group-hover:text-paper"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-line-strong transition-[color,background-color,border-color] duration-500 ease-[var(--ease-soft)] group-hover:border-ink group-hover:bg-ink group-hover:text-paper"
                 >
                   <ArrowRight />
                 </span>
@@ -105,7 +105,8 @@ export function ProjectIndex({ projects }: ProjectIndexProps) {
             alt=""
             fill
             sizes="416px"
-            loading="eager"
+            loading="lazy"
+            fetchPriority="low"
             className={`object-cover object-top transition-[opacity,scale] duration-700 ease-[var(--ease-soft)] ${
               hovered === i ? "scale-100 opacity-100" : "scale-110 opacity-0"
             }`}

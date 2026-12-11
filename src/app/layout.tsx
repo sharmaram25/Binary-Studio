@@ -18,6 +18,9 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
+  // Only sets small labels, and its fallback is metric-matched, so it needn't
+  // compete with the display face and body text for early bandwidth.
+  preload: false,
 });
 
 const archivo = Archivo({

@@ -200,8 +200,8 @@ export function DesktopNav() {
                     )}
                     <span
                       aria-hidden
-                      className={`absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-signal-bright transition-all duration-500 ${
-                        active ? "scale-100 opacity-100" : "scale-0 opacity-0"
+                      className={`absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-signal-bright transition-[opacity,scale] duration-500 ease-[var(--ease-soft)] ${
+                        active ? "scale-100 opacity-100" : "scale-50 opacity-0"
                       }`}
                     />
                   </TransitionLink>
@@ -276,7 +276,8 @@ function WorkPanel() {
                 alt=""
                 fill
                 sizes="240px"
-                loading="eager"
+                loading="lazy"
+                fetchPriority="low"
                 className="object-cover object-top transition-transform duration-700 ease-[var(--ease-soft)] group-hover:scale-105"
               />
             </div>
@@ -311,7 +312,7 @@ function ServicesPanel() {
                   {service.short}
                 </span>
               </span>
-              <ArrowUpRight className="mt-1 h-3.5 w-3.5 flex-none text-faint transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
+              <ArrowUpRight className="mt-1 h-3.5 w-3.5 flex-none text-faint transition-[color,translate] duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
             </TransitionLink>
           </li>
         ))}

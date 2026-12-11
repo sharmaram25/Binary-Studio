@@ -107,8 +107,8 @@ function ValidTick({ show }: { show: boolean }) {
   return (
     <span
       aria-hidden
-      className={`pointer-events-none absolute right-3.5 top-1/2 grid h-5 w-5 -translate-y-1/2 place-items-center rounded-full bg-emerald-600 text-white transition-all duration-300 ease-[var(--ease-soft)] ${
-        show ? "scale-100 opacity-100" : "scale-50 opacity-0"
+      className={`pointer-events-none absolute right-3.5 top-1/2 grid h-5 w-5 -translate-y-1/2 place-items-center rounded-full bg-emerald-600 text-white transition-[opacity,scale] duration-300 ease-[var(--ease-soft)] ${
+        show ? "scale-100 opacity-100" : "scale-75 opacity-0"
       }`}
     >
       <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -290,10 +290,10 @@ export function ContactForm() {
           {projectTypes.map((type) => (
             <label key={type} className="group relative cursor-pointer">
               <input type="checkbox" name="projectType" value={type} className="peer sr-only" />
-              <span className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong bg-card px-4 text-[0.9375rem] transition-all duration-300 ease-[var(--ease-soft)] hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal-bright">
+              <span className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong bg-card px-4 text-[0.9375rem] transition-[color,background-color,border-color] duration-300 ease-[var(--ease-soft)] hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal-bright">
                 <svg
                   viewBox="0 0 12 12"
-                  className="-ml-1 h-3 w-0 opacity-0 transition-all duration-300 group-has-[:checked]:ml-0 group-has-[:checked]:w-3 group-has-[:checked]:opacity-100"
+                  className="-ml-1 h-3 w-0 opacity-0 transition-[margin,width,opacity] duration-300 group-has-[:checked]:ml-0 group-has-[:checked]:w-3 group-has-[:checked]:opacity-100"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.8"
@@ -314,7 +314,7 @@ export function ContactForm() {
           {timelines.map((timeline) => (
             <label key={timeline} className="relative cursor-pointer">
               <input type="radio" name="timeline" value={timeline} className="peer sr-only" />
-              <span className="flex h-10 items-center justify-center rounded-full px-2 text-center text-[0.8125rem] leading-tight text-muted transition-all duration-300 ease-[var(--ease-soft)] hover:text-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal-bright sm:text-[0.875rem]">
+              <span className="flex h-10 items-center justify-center rounded-full px-2 text-center text-[0.8125rem] leading-tight text-muted transition-[color,background-color] duration-300 ease-[var(--ease-soft)] hover:text-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal-bright sm:text-[0.875rem]">
                 {timeline}
               </span>
             </label>

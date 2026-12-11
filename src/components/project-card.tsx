@@ -32,7 +32,7 @@ export function ProjectCard({ project, index, size = "default", preload = false 
             />
           </div>
         </div>
-        <span className="absolute bottom-4 right-4 hidden translate-y-2 items-center gap-2 rounded-full bg-paper px-4 py-2 text-[0.8125rem] font-medium opacity-0 transition-all duration-500 ease-[var(--ease-soft)] group-hover:translate-y-0 group-hover:opacity-100 md:inline-flex">
+        <span className="absolute bottom-4 right-4 hidden translate-y-2 items-center gap-2 rounded-full bg-paper px-4 py-2 text-[0.8125rem] font-medium opacity-0 transition-[opacity,translate] duration-500 ease-[var(--ease-soft)] group-hover:translate-y-0 group-hover:opacity-100 md:inline-flex">
           View project <ArrowRight className="h-3.5 w-3.5" />
         </span>
       </div>
