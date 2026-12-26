@@ -34,6 +34,14 @@ export function ArrowLeft({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
+export function Download({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} {...base}>
+      <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
+    </svg>
+  );
+}
+
 export function Plus({ className = "h-4 w-4" }: IconProps) {
   return (
     <svg viewBox="0 0 16 16" className={className} {...base}>

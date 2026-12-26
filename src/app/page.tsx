@@ -140,7 +140,7 @@ export default function HomePage() {
           </h2>
           <p className="lede md:col-span-5 md:col-start-8">
             A platform demo and apps of our own, to show the range and quality you can expect from
-            yours.
+            yours. The apps are free to download and try.
           </p>
         </Reveal>
 

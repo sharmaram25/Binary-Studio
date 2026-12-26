@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DownloadButton, InstallGuide } from "@/components/app-download";
 import { CtaSection } from "@/components/cta-section";
 import { ProjectShot } from "@/components/project-shot";
 import { Reveal } from "@/components/reveal";
@@ -65,6 +66,11 @@ export default async function ProjectPage({ params }: Props) {
     image: `${site.url}/og/${project.slug}.jpg`,
     url: `${site.url}/work/${project.slug}/`,
     creator: { "@id": `${site.url}/#organization` },
+    ...(project.download && {
+      "@type": "SoftwareApplication",
+      name: projectName(project),
+      operatingSystem: project.showcase.platform,
+    }),
   };
 
   const ownApp = project.showcase?.kind === "own app";
@@ -121,6 +127,7 @@ export default async function ProjectPage({ params }: Props) {
               <Roll>{project.link.label}</Roll> <ArrowUpRight />
             </a>
           )}
+          {project.download && <DownloadButton download={project.download} small />}
         </div>
       </header>
 
@@ -160,6 +167,8 @@ export default async function ProjectPage({ params }: Props) {
               ))}
             </ul>
           </Reveal>
+
+          {project.download && <InstallGuide download={project.download} />}
         </div>
 
         <Reveal className="mt-16 rounded-xl bg-night p-7 text-paper md:mt-24 md:p-14">

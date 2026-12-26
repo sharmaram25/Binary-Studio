@@ -69,7 +69,7 @@ export default function WorkPage() {
           </h2>
           <p className="lede md:col-span-5 md:col-start-8">
             A platform demo and five apps of our own, to show the range and quality you can expect
-            from yours.
+            from yours. The apps are free to download and try.
           </p>
         </Reveal>
 

@@ -43,6 +43,10 @@ Only set `link` when the site it points to works. Check these links now and then
 
 Entries with `showcase` instead of `client` appear under “What you could get”. They are demos or the studio's own apps, and the site labels them that way. Never present one as client work. For a phone app, save portrait screenshots with sample data to `assets/apps/<slug>/<screen>.webp`, list them under `screens` (cards show the first three), then run `npm run images`.
 
+### App downloads
+
+Each app's `download.href` in `src/lib/projects.ts` points straight at its newest installer, so a new release appears on the site without a change here. Keep the file names the same between releases, or the buttons stop working. Only release builds signed with the app's own key.
+
 ## Contact form
 
 Delivery is handled in `src/lib/submit-enquiry.ts` and tries two routes in order:

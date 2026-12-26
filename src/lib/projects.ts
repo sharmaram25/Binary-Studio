@@ -1,3 +1,6 @@
+/** A link straight to the newest installer file, never to a page about the project's code. */
+export type AppDownload = { system: "android" | "windows"; href: string; size: string };
+
 type Details = {
   slug: string;
   title: string;
@@ -36,11 +39,12 @@ type PhoneScreens = {
 };
 
 /** Work done for a client. */
-type ClientWork = { client: string; timeline: string; showcase?: undefined };
+type ClientWork = { client: string; timeline: string; showcase?: undefined; download?: undefined };
 
 /** Shows what a client could get. Labelled as a demo or our own app, never as client work. */
 type Showcase = {
   showcase: { name: string; platform: string; kind: "own app" | "demo" };
+  download?: AppDownload;
   client?: undefined;
   timeline?: undefined;
 };
@@ -164,6 +168,11 @@ export const projects: Project[] = [
     slug: "ivory-chess",
     title: "A chess app with a coach built in",
     showcase: { name: "Ivory Chess", platform: "Android 8.0 or later", kind: "own app" },
+    download: {
+      system: "android",
+      href: "https://github.com/sharmaram25/Chess-App-Android/releases/latest/download/IvoryChess.apk",
+      size: "About 2 MB",
+    },
     category: "Android app · Game",
     summary:
       "Five opponents from Novice to Grandmaster, a review of every game and 169 lessons, all running on the phone without a connection.",
@@ -195,6 +204,11 @@ export const projects: Project[] = [
     slug: "edubuddy",
     title: "A whole semester, organised in one app",
     showcase: { name: "EduBuddy", platform: "Android 8.0 or later", kind: "own app" },
+    download: {
+      system: "android",
+      href: "https://github.com/sharmaram25/Edu-Buddy/releases/latest/download/EduBuddy.apk",
+      size: "About 4 MB",
+    },
     category: "Android app · Education",
     summary:
       "Timetable, attendance, deadlines, spending and study time in one private student planner that works offline.",
@@ -217,6 +231,7 @@ export const projects: Project[] = [
     delivered: [
       "Timetable with clash warnings and holiday breaks",
       "Attendance that shows how many classes you can still miss",
+      "Grades and CGPA, with the average you need to reach a target",
       "Budget, spending charts and spreadsheet export",
       "Home-screen widget, app lock, backup and restore",
     ],
@@ -227,9 +242,14 @@ export const projects: Project[] = [
     slug: "notecraft",
     title: "A notes app rebuilt at a fraction of the size",
     showcase: { name: "NoteCraft", platform: "Android 8.0 or later", kind: "own app" },
+    download: {
+      system: "android",
+      href: "https://github.com/sharmaram25/Note-Craft/releases/latest/download/NoteCraft.apk",
+      size: "About 3.5 MB",
+    },
     category: "Android app · Productivity",
     summary:
-      "A ground-up native rebuild that took the app from 86 MB to 3.4 MB, with a dark theme, repeating reminders and an app lock added along the way.",
+      "A ground-up native rebuild that took the app from 86 MB to 3.5 MB, with a dark theme, repeating reminders and an app lock added along the way.",
     screens: [
       { name: "home", alt: "Notes laid out as coloured cards, with tags along the top for filtering" },
       { name: "editor", alt: "A note being edited, with headings, bold text and highlights shown as you type" },
@@ -258,6 +278,11 @@ export const projects: Project[] = [
     slug: "mysecurepass",
     title: "A password manager that can’t go online",
     showcase: { name: "MySecurePass", platform: "Android 8.0 or later", kind: "own app" },
+    download: {
+      system: "android",
+      href: "https://github.com/sharmaram25/MySecurePass/raw/main/MySecurePass.apk",
+      size: "About 4 MB",
+    },
     category: "Android app · Security",
     summary:
       "Passwords, passkeys and two-step codes in an encrypted vault. The app has no internet permission, so Android itself stops it from uploading anything.",
@@ -289,6 +314,11 @@ export const projects: Project[] = [
     slug: "vault",
     title: "A Windows vault for a business’s most sensitive logins",
     showcase: { name: "Vault", platform: "Windows 10 and 11", kind: "own app" },
+    download: {
+      system: "windows",
+      href: "https://github.com/sharmaram25/Vault--Secure-Storage/raw/master/release/Vault-Setup-x64.exe",
+      size: "About 45 MB",
+    },
     category: "Windows app · Security",
     summary:
       "Passwords, API keys and notes in one encrypted file. It can be tied to a single PC, so a stolen copy won’t open elsewhere without the recovery code.",
