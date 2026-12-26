@@ -8,7 +8,7 @@ import { LogoMark } from "@/components/brand/logo";
 import { isActive } from "@/components/nav/active";
 import { ArrowRight } from "@/components/ui/icons";
 import { Roll } from "@/components/ui/roll";
-import { projects } from "@/lib/projects";
+import { clientProjects, projectName, projects } from "@/lib/projects";
 import { services } from "@/lib/services";
 import { navLinks, primaryCta, site } from "@/lib/site";
 
@@ -154,7 +154,7 @@ function WorkPanel() {
   return (
     <div className="w-[44rem] p-3">
       <ul className="grid grid-cols-3 gap-2">
-        {projects.slice(0, 3).map((project) => (
+        {clientProjects.slice(0, 3).map((project) => (
           <li key={project.slug}>
             <Link
               href={`/work/${project.slug}`}
@@ -164,9 +164,11 @@ function WorkPanel() {
                 className="relative block aspect-[16/10] overflow-hidden rounded-lg"
                 style={{ background: project.tone }}
               >
-                <Image src={project.image} alt="" fill sizes="215px" className="object-cover object-top" />
+                {project.image && (
+                  <Image src={project.image} alt="" fill sizes="215px" className="object-cover object-top" />
+                )}
               </span>
-              <span className="title mt-3 block text-[0.9375rem]">{project.client}</span>
+              <span className="title mt-3 block text-[0.9375rem]">{projectName(project)}</span>
               <span className="mt-0.5 block text-[0.8125rem] text-muted">{project.category}</span>
             </Link>
           </li>
@@ -176,7 +178,7 @@ function WorkPanel() {
         href="/work"
         className="mt-2 flex items-center justify-between rounded-xl bg-paper px-4 py-3 text-[0.875rem] font-medium"
       >
-        See all {projects.length} case studies <ArrowRight className="h-3.5 w-3.5" />
+        See all {projects.length} projects <ArrowRight className="h-3.5 w-3.5" />
       </Link>
     </div>
   );

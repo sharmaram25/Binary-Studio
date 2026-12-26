@@ -13,5 +13,8 @@
 /work/*.webp
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
+/apps/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
 /founder/*.webp
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400

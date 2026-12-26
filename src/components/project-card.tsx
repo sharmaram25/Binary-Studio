@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { ProjectShot } from "@/components/project-shot";
 import type { Project } from "@/lib/projects";
 
 type ProjectCardProps = {
@@ -16,22 +15,7 @@ export function ProjectCard({ project, size = "default", eager = false, as: Head
 
   return (
     <Link href={`/work/${project.slug}`} className="group block">
-      <div
-        className={`shot ${large ? "p-3 sm:p-6 md:p-[4.5%]" : "grid aspect-[4/3] items-center p-4 sm:p-6"}`}
-        style={{ "--shot-tone": project.tone, "--shot-ratio": project.imageRatio } as CSSProperties}
-      >
-        <div className="shot-frame">
-          <Image
-            src={project.image}
-            alt={project.imageAlt}
-            fill
-            loading={eager ? "eager" : "lazy"}
-            fetchPriority={eager ? "high" : "auto"}
-            sizes={large ? "(min-width: 1408px) 1200px, 92vw" : "(min-width: 768px) 44vw, 88vw"}
-            className="object-cover object-top"
-          />
-        </div>
-      </div>
+      <ProjectShot project={project} size={large ? "large" : "card"} eager={eager} />
 
       <p className="meta mt-5">{project.category}</p>
       <Heading className={`title mt-1.5 ${large ? "text-2xl md:text-[2rem]" : "text-xl md:text-2xl"}`}>

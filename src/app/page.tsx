@@ -11,7 +11,7 @@ import { ArrowRight, Check } from "@/components/ui/icons";
 import { Roll } from "@/components/ui/roll";
 import { faqs } from "@/lib/faqs";
 import { assurances, commitments, process } from "@/lib/how-we-work";
-import { projects } from "@/lib/projects";
+import { clientProjects, showcaseProjects } from "@/lib/projects";
 import { services } from "@/lib/services";
 import { primaryCta, site, stats } from "@/lib/site";
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const [featured, ...moreProjects] = projects;
+const [featured, ...moreProjects] = clientProjects;
 
 export default function HomePage() {
   return (
@@ -35,8 +35,8 @@ export default function HomePage() {
         <div className="mt-8 grid gap-10 md:mt-12 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <p className="lede max-w-xl">
-              We design and build websites, online stores and web apps for businesses, founders
-              and professionals. You deal directly with the engineer who builds it.
+              We design and build websites, online stores, and web and mobile apps for businesses,
+              founders and professionals. You deal directly with the engineer who builds it.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={primaryCta.href} className="btn btn-primary">
@@ -116,10 +116,10 @@ export default function HomePage() {
       <section aria-labelledby="work-heading" className="container-page">
         <Reveal className="flex flex-wrap items-end justify-between gap-6 border-t border-line pt-12 md:pt-16">
           <h2 id="work-heading" className="heading text-h2">
-            Recent work.
+            Client work.
           </h2>
           <Link href="/work" className="btn btn-secondary">
-            <Roll>All case studies</Roll> <ArrowRight />
+            <Roll>See all our work</Roll> <ArrowRight />
           </Link>
         </Reveal>
 
@@ -130,6 +130,32 @@ export default function HomePage() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      {/* ---------- Showcase ---------- */}
+      <section aria-labelledby="showcase-heading" className="container-page mt-[var(--section)]">
+        <Reveal className="grid gap-6 border-t border-line pt-12 md:grid-cols-12 md:items-end md:pt-16">
+          <h2 id="showcase-heading" className="heading text-h2 md:col-span-6">
+            What you could get.
+          </h2>
+          <p className="lede md:col-span-5 md:col-start-8">
+            A platform demo and apps of our own, to show the range and quality you can expect from
+            yours.
+          </p>
+        </Reveal>
+
+        <div className="mt-10 grid gap-x-8 gap-y-14 md:mt-14 md:grid-cols-2 md:gap-y-20">
+          {showcaseProjects.slice(0, 4).map((project) => (
+            <Reveal key={project.slug}>
+              <ProjectCard project={project} />
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="mt-12">
+          <Link href="/work#showcase" className="btn btn-secondary">
+            <Roll>See the full showcase</Roll> <ArrowRight />
+          </Link>
+        </Reveal>
       </section>
 
       {/* ---------- Process ---------- */}

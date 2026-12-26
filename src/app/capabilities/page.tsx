@@ -78,12 +78,19 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
-              <Link
-                href={`${primaryCta.href}?${new URLSearchParams(service.projectTypes.map((type) => ["type", type]))}`}
-                className="btn btn-secondary mt-8"
-              >
-                <Roll>Get a quote for this</Roll> <ArrowRight />
-              </Link>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href={`${primaryCta.href}?${new URLSearchParams(service.projectTypes.map((type) => ["type", type]))}`}
+                  className="btn btn-primary"
+                >
+                  <Roll>Get a quote for this</Roll> <ArrowRight />
+                </Link>
+                {service.example && (
+                  <Link href={service.example.href} className="btn btn-secondary">
+                    <Roll>{service.example.label}</Roll>
+                  </Link>
+                )}
+              </div>
             </div>
           </article>
         ))}

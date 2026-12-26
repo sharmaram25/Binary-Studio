@@ -3,14 +3,14 @@ import { CtaSection } from "@/components/cta-section";
 import { PageIntro } from "@/components/page-intro";
 import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
-import { projects } from "@/lib/projects";
+import { clientProjects, projects, showcaseProjects } from "@/lib/projects";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
 import { pageMetadata, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Web Design Portfolio & Case Studies",
   description:
-    "Case studies of websites, online stores and web platforms designed and built by Binary Studio, with the brief, the approach and the result.",
+    "Case studies of websites, web platforms and Android apps designed and built by Binary Studio, with the thinking behind each one and what was delivered.",
   path: "/work/",
 });
 
@@ -39,12 +39,12 @@ export default function WorkPage() {
       />
 
       <PageIntro title="Work we’re proud of.">
-        Recent projects, with the brief, the thinking behind each one and what we delivered.
+        Client projects first, then a showcase of what we could build for you.
       </PageIntro>
 
-      <section aria-label="Projects" className="container-page">
+      <section aria-label="Client projects" className="container-page">
         <div className="grid gap-x-8 gap-y-14 md:grid-cols-2 md:gap-y-20">
-          {projects.map((project, i) =>
+          {clientProjects.map((project, i) =>
             i === 0 ? (
               <div key={project.slug} className="md:col-span-2">
                 <ProjectCard project={project} size="large" eager as="h2" />
@@ -55,6 +55,30 @@ export default function WorkPage() {
               </Reveal>
             ),
           )}
+        </div>
+      </section>
+
+      <section
+        id="showcase"
+        aria-labelledby="showcase-heading"
+        className="container-page mt-[var(--section)] scroll-mt-24"
+      >
+        <Reveal className="grid gap-6 border-t border-line pt-12 md:grid-cols-12 md:items-end md:pt-16">
+          <h2 id="showcase-heading" className="heading text-h2 md:col-span-6">
+            What you could get.
+          </h2>
+          <p className="lede md:col-span-5 md:col-start-8">
+            A platform demo and five apps of our own, to show the range and quality you can expect
+            from yours.
+          </p>
+        </Reveal>
+
+        <div className="mt-10 grid gap-x-8 gap-y-14 md:mt-14 md:grid-cols-2 md:gap-y-20">
+          {showcaseProjects.map((project) => (
+            <Reveal key={project.slug}>
+              <ProjectCard project={project} />
+            </Reveal>
+          ))}
         </div>
 
         <Reveal className="mt-20 grid gap-5 rounded-xl bg-paper-deep p-7 md:mt-28 md:grid-cols-12 md:p-12">

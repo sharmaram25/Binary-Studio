@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { CSSProperties } from "react";
 import { CtaSection } from "@/components/cta-section";
+import { ProjectShot } from "@/components/project-shot";
 import { Reveal } from "@/components/reveal";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "@/components/ui/icons";
 import { Roll } from "@/components/ui/roll";
-import { getNextProject, getProject, projects } from "@/lib/projects";
+import { getNextProject, getProject, projectName, projects } from "@/lib/projects";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
 import { primaryCta, site } from "@/lib/site";
 
@@ -25,12 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return {};
 
   const path = `/work/${project.slug}/`;
-  const kind = project.category
-    .split(" · ")
-    .pop()!
+  const categories = project.category.split(" · ");
+  const kind = (project.showcase ? categories[0] : categories.at(-1)!)
     .replace(/\b\w/g, (c) => c.toUpperCase());
   return {
-    title: `${project.client}: ${kind} Case Study`,
+    title: `${projectName(project)}: ${kind} Case Study`,
     description: project.summary,
     alternates: { canonical: path },
     openGraph: {
@@ -69,13 +67,20 @@ export default async function ProjectPage({ params }: Props) {
     creator: { "@id": `${site.url}/#organization` },
   };
 
-  const facts = [
-    { label: "Client", value: project.client },
-    { label: "Timeline", value: project.timeline },
-  ];
+  const ownApp = project.showcase?.kind === "own app";
+  const facts = project.showcase
+    ? [
+        { label: "Name", value: project.showcase.name },
+        { label: "Runs on", value: project.showcase.platform },
+        { label: "Project", value: ownApp ? "Our own app, built in-house" : "Demo with placeholder content" },
+      ]
+    : [
+        { label: "Client", value: project.client },
+        { label: "Timeline", value: project.timeline },
+      ];
 
   const sections = [
-    { label: "The brief", body: project.brief },
+    { label: ownApp ? "The idea" : "The brief", body: project.brief },
     { label: "The challenge", body: project.challenge },
     { label: "Our approach", body: project.approach },
   ];
@@ -88,7 +93,7 @@ export default async function ProjectPage({ params }: Props) {
           jsonLd,
           breadcrumbJsonLd([
             { name: "Work", path: "/work/" },
-            { name: project.client, path: `/work/${project.slug}/` },
+            { name: projectName(project), path: `/work/${project.slug}/` },
           ]),
         ])}
       />
@@ -120,22 +125,7 @@ export default async function ProjectPage({ params }: Props) {
       </header>
 
       <div className="container-page">
-        <div
-          className="shot p-3 sm:p-6 md:p-[4.5%]"
-          style={{ "--shot-tone": project.tone, "--shot-ratio": project.imageRatio } as CSSProperties}
-        >
-          <div className="shot-frame">
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              fill
-              loading="eager"
-              fetchPriority="high"
-              sizes="(min-width: 1408px) 1200px, 92vw"
-              className="object-cover object-top"
-            />
-          </div>
-        </div>
+        <ProjectShot project={project} size="page" eager />
         {project.note && <p className="mt-5 max-w-2xl text-muted">{project.note}</p>}
       </div>
 
@@ -149,7 +139,7 @@ export default async function ProjectPage({ params }: Props) {
           ))}
 
           <Reveal className="grid gap-3 md:grid-cols-12">
-            <h2 className="title text-xl md:col-span-4 md:pt-3.5">What we delivered</h2>
+            <h2 className="title text-xl md:col-span-4 md:pt-3.5">{ownApp ? "What it does" : "What we delivered"}</h2>
             <ul className="border-b border-line md:col-span-8">
               {project.delivered.map((item) => (
                 <li key={item} className="flex gap-4 border-t border-line py-4 text-lg">
@@ -173,7 +163,7 @@ export default async function ProjectPage({ params }: Props) {
         </div>
 
         <Reveal className="mt-16 rounded-xl bg-night p-7 text-paper md:mt-24 md:p-14">
-          <h2 className="text-night-muted">The result</h2>
+          <h2 className="text-night-muted">{ownApp ? "What this means for you" : "The result"}</h2>
           <p className="heading mt-5 max-w-4xl text-[clamp(1.625rem,3.2vw,3rem)] !leading-[1.15]">{project.result}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href={primaryCta.href} className="btn btn-light">
@@ -192,7 +182,7 @@ export default async function ProjectPage({ params }: Props) {
         <Link href={`/work/${next.slug}`} className="group flex items-center justify-between gap-6 border-t border-line py-10 md:py-14">
           <span>
             <span className="block text-muted">Next project</span>
-            <span className="heading text-h2 mt-3 block">{next.client}</span>
+            <span className="heading text-h2 mt-3 block">{projectName(next)}</span>
           </span>
           <span
             aria-hidden

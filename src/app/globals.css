@@ -404,6 +404,61 @@
     }
   }
 
+  /* Phone screens stand in a row. Cards show three; wide layouts show up to five. */
+  .phones {
+    display: flex;
+    justify-content: center;
+    gap: 3.5%;
+    padding: 6.5% 5%;
+  }
+
+  .phone {
+    position: relative;
+    flex: 0 1 17.2%;
+    aspect-ratio: 9 / 19.6;
+    overflow: hidden;
+    border-radius: clamp(0.5rem, 1.35vw, 1.25rem);
+    background: rgb(0 0 0 / 0.2);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.14),
+      0 30px 60px -30px rgb(0 0 0 / 0.6);
+  }
+
+  .phones-card {
+    aspect-ratio: 4 / 3;
+    align-items: center;
+    padding-block: 0;
+  }
+
+  .phones-card .phone {
+    flex-basis: 27.5%;
+  }
+
+  @media (width < 48rem) {
+    .phones-large .phone {
+      flex-basis: 29%;
+    }
+
+    .phones-large .phone:nth-child(n + 4) {
+      display: none;
+    }
+
+    .phones-page {
+      justify-content: flex-start;
+      gap: 0.875rem;
+      padding: 1.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-padding: 1.5rem;
+    }
+
+    .phones-page .phone {
+      flex: 0 0 62%;
+      border-radius: 1.25rem;
+      scroll-snap-align: start;
+    }
+  }
+
   /* ---- Forms ---- */
   .field-label {
     display: block;

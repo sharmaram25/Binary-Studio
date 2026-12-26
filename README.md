@@ -26,6 +26,7 @@ npm run images   # regenerate photos, screenshots and social previews (Node 22.1
 | `src/lib/services.ts` | Services and the tools list |
 | `src/app/globals.css` | Design tokens (colours, fonts) and shared component styles |
 | `assets/work/` | Source screenshots (16:9, 1800px wide or more). The site serves resized copies from `public/work/` |
+| `assets/apps/<slug>/` | Phone screens for the studio’s own apps. The site serves resized copies from `public/apps/` |
 | `assets/founder/portrait.jpg` | Founder photo. The site serves resized copies from `public/founder/`, including the avatar crop set in `scripts/images.mjs`. Remove location data before committing a new one |
 
 ### Adding a case study
@@ -34,9 +35,13 @@ npm run images   # regenerate photos, screenshots and social previews (Node 22.1
 2. Add an entry to `projects` in `src/lib/projects.ts`. Set `tone` to a colour from the site, and `imageRatio` to the screenshot's width divided by its height.
 3. Run `npm run images` and commit the files it writes.
 
-The first project in the list is the featured one on the home page. The work index, sitemap and next-project links update themselves.
+The first client project in the list is the featured one on the home page. The work index, sitemap and next-project links update themselves.
 
 Only set `link` when the site it points to works. Check these links now and then: a broken one costs more trust than no link.
+
+### Adding to the showcase
+
+Entries with `showcase` instead of `client` appear under “What you could get”. They are demos or the studio's own apps, and the site labels them that way. Never present one as client work. For a phone app, save portrait screenshots with sample data to `assets/apps/<slug>/<screen>.webp`, list them under `screens` (cards show the first three), then run `npm run images`.
 
 ## Contact form
 

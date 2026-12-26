@@ -20,12 +20,15 @@ export type Service = {
   includes: string[];
   /** Options ticked in the enquiry form when a visitor asks for a quote on this service. */
   projectTypes: ProjectType[];
+  /** Work that shows this service. */
+  example?: { href: string; label: string };
 };
 
 export const services: Service[] = [
   {
     slug: "websites",
     projectTypes: ["Website"],
+    example: { href: "/work", label: "See websites we’ve built" },
     title: "Websites & brand sites",
     short: "Company sites, portfolios and landing pages.",
     summary:
@@ -43,6 +46,7 @@ export const services: Service[] = [
   {
     slug: "web-apps",
     projectTypes: ["Web app"],
+    example: { href: "/work/university-platform", label: "See a platform demo" },
     title: "Web apps & custom software",
     short: "Portals, dashboards and internal tools.",
     summary:
@@ -77,6 +81,7 @@ export const services: Service[] = [
   {
     slug: "mobile-ai",
     projectTypes: ["Mobile app", "AI feature"],
+    example: { href: "/work#showcase", label: "See apps we’ve built" },
     title: "Mobile apps & AI features",
     short: "Apps for phones, and AI that saves time.",
     summary:

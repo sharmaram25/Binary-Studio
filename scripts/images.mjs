@@ -1,5 +1,6 @@
 // Generates every image the site serves from the sources in assets/.
 //   public/work/<slug>-<width>.webp   responsive project screenshots
+//   public/apps/<slug>/<screen>-<width>.webp   phone screens
 //   public/og/<slug>.jpg              social preview for each case study
 //   public/founder/*.webp             founder portrait and avatar
 //   src/app/*.png                     default social preview and touch icon
@@ -7,7 +8,7 @@
 import { mkdir, readdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import { imageWidths } from "../src/lib/image-widths.mjs";
+import { imageWidths, phoneScreenMax } from "../src/lib/image-widths.mjs";
 import { projects } from "../src/lib/projects.ts";
 
 const paper = "#f3f1ec";
@@ -44,8 +45,46 @@ await mkdir("public/og", { recursive: true });
 
 const sources = await readdir("assets/work");
 
+const phoneWidths = imageWidths.filter((width) => width <= phoneScreenMax);
+
+/** Phone screens at each web size, plus a social preview with the first three side by side. */
+async function writePhoneScreens(project) {
+  const folder = `public/apps/${project.slug}`;
+  await mkdir(folder, { recursive: true });
+  const files = project.screens.map((screen) => `assets/apps/${project.slug}/${screen.name}.webp`);
+
+  await Promise.all(
+    project.screens.flatMap((screen, i) =>
+      phoneWidths.map((width) =>
+        sharp(files[i])
+          .resize({ width, withoutEnlargement: true })
+          .webp({ quality: 82, effort: 6 })
+          .toFile(`${folder}/${screen.name}-${width}.webp`),
+      ),
+    ),
+  );
+
+  const phone = { width: 246, height: 536 };
+  const corners = svg(phone.width, phone.height, `<rect width="100%" height="100%" rx="20"/>`);
+  const phones = await Promise.all(
+    files.slice(0, 3).map((file) =>
+      sharp(file)
+        .resize({ ...phone, position: "top" })
+        .composite([{ input: corners, blend: "dest-in" }])
+        .png()
+        .toBuffer(),
+    ),
+  );
+  await sharp({ create: { width: 1200, height: 630, channels: 3, background: project.tone } })
+    .composite(phones.map((input, i) => ({ input, left: 477 + (i - 1) * 300, top: 47 })))
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toFile(`public/og/${project.slug}.jpg`);
+}
+
 await Promise.all(
   projects.map(async (project) => {
+    if (project.screens) return writePhoneScreens(project);
+
     const file = sources.find((name) => path.parse(name).name === project.slug);
     if (!file) throw new Error(`No screenshot in assets/work for "${project.slug}"`);
     const source = path.join("assets/work", file);
