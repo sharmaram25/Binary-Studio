@@ -1,9 +1,8 @@
-import { Magnetic } from "@/components/motion/magnetic";
-import { TransitionLink } from "@/components/motion/transition-link";
+import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { ArrowRight } from "@/components/ui/icons";
 import { Roll } from "@/components/ui/roll";
-import { site } from "@/lib/site";
+import { primaryCta, site } from "@/lib/site";
 
 type CtaSectionProps = {
   title?: string;
@@ -11,8 +10,8 @@ type CtaSectionProps = {
 };
 
 export function CtaSection({
-  title = "Let’s build it properly.",
-  body = `Share a few details about your project. Within ${site.responseTime} you’ll have a considered reply from the founder, with a clear view on how we’d approach it.`,
+  title = "Let’s talk about your project.",
+  body = `Send a few details. The founder replies personally within ${site.responseTime}, with questions or a first view on how to approach it.`,
 }: CtaSectionProps) {
   return (
     <section className="container-page section">
@@ -21,11 +20,9 @@ export function CtaSection({
         <div className="flex flex-col justify-end md:col-span-4 md:col-start-9">
           <p className="lede">{body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Magnetic>
-              <TransitionLink href="/contact" className="btn btn-primary">
-                <Roll>Start a project</Roll> <ArrowRight />
-              </TransitionLink>
-            </Magnetic>
+            <Link href={primaryCta.href} className="btn btn-primary">
+              <Roll>{primaryCta.label}</Roll> <ArrowRight />
+            </Link>
             <a href={`mailto:${site.email}`} className="btn btn-secondary">
               <Roll>Email us</Roll>
             </a>

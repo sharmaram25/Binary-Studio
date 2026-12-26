@@ -10,7 +10,7 @@ import { pageMetadata, site } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Web Design Portfolio & Case Studies",
   description:
-    "Case studies of websites, online stores and web platforms designed and developed by Binary Studio, each with a link to the live site.",
+    "Case studies of websites, online stores and web platforms designed and built by Binary Studio, with the brief, the approach and the result.",
   path: "/work/",
 });
 
@@ -38,35 +38,31 @@ export default function WorkPage() {
         dangerouslySetInnerHTML={jsonLdScript([jsonLd, breadcrumbJsonLd([{ name: "Work", path: "/work/" }])])}
       />
 
-      <PageIntro eyebrow="Work" title="Selected work.">
-        Case studies from recent projects. Each one explains the brief and the thinking, and
-        links to the live site.
+      <PageIntro title="Work we’re proud of.">
+        Recent projects, with the brief, the thinking behind each one and what we delivered.
       </PageIntro>
 
       <section aria-label="Projects" className="container-page">
-        <div className="grid gap-x-8 gap-y-16 md:grid-cols-2 md:gap-y-24">
-          {projects.map((project, i) => (
-            <Reveal
-              key={project.slug}
-              delay={i % 2 === 1 ? 120 : 0}
-              className={i === 0 ? "md:col-span-2" : i % 2 === 0 ? "md:mt-24" : undefined}
-            >
-              <ProjectCard
-                project={project}
-                index={i}
-                size={i === 0 ? "large" : "default"}
-                preload={i === 0}
-              />
-            </Reveal>
-          ))}
+        <div className="grid gap-x-8 gap-y-14 md:grid-cols-2 md:gap-y-20">
+          {projects.map((project, i) =>
+            i === 0 ? (
+              <div key={project.slug} className="md:col-span-2">
+                <ProjectCard project={project} size="large" eager as="h2" />
+              </div>
+            ) : (
+              <Reveal key={project.slug}>
+                <ProjectCard project={project} as="h2" />
+              </Reveal>
+            ),
+          )}
         </div>
 
-        <Reveal className="mt-24 grid gap-6 rounded-xl bg-paper-deep p-8 md:mt-36 md:grid-cols-12 md:p-12">
-          <p className="eyebrow md:col-span-4">Under NDA</p>
-          <p className="title text-xl !leading-snug md:col-span-8 md:text-2xl">
-            Much of our work is private: internal tools, fintech systems and enterprise platforms
-            that can’t be shown publicly. On a call, we’re happy to walk you through comparable
-            projects in detail.
+        <Reveal className="mt-20 grid gap-5 rounded-xl bg-paper-deep p-7 md:mt-28 md:grid-cols-12 md:p-12">
+          <h2 className="title text-xl md:col-span-4">Work we can’t show here</h2>
+          <p className="text-lg leading-relaxed md:col-span-8">
+            Some of our projects are confidential, including internal tools, fintech systems and
+            enterprise platforms. If yours is similar, ask us on a call and we’ll share what each
+            client allows.
           </p>
         </Reveal>
       </section>

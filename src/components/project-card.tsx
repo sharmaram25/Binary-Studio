@@ -1,53 +1,43 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties } from "react";
-import { TransitionLink } from "@/components/motion/transition-link";
-import { ArrowRight } from "@/components/ui/icons";
 import type { Project } from "@/lib/projects";
 
 type ProjectCardProps = {
   project: Project;
-  index: number;
   size?: "large" | "default";
-  preload?: boolean;
+  /** Set on the first image of a page so it loads straight away. */
+  eager?: boolean;
+  as?: "h2" | "h3";
 };
 
-export function ProjectCard({ project, index, size = "default", preload = false }: ProjectCardProps) {
+export function ProjectCard({ project, size = "default", eager = false, as: Heading = "h3" }: ProjectCardProps) {
   const large = size === "large";
 
   return (
-    <TransitionLink href={`/work/${project.slug}`} className="group block">
+    <Link href={`/work/${project.slug}`} className="group block">
       <div
-        className={`shot ${large ? "aspect-[4/3] sm:aspect-[16/9]" : "aspect-[4/3] sm:aspect-[16/11]"}`}
-        style={{ "--shot-tone": project.tone } as CSSProperties}
+        className={`shot ${large ? "p-3 sm:p-6 md:p-[4.5%]" : "grid aspect-[4/3] items-center p-4 sm:p-6"}`}
+        style={{ "--shot-tone": project.tone, "--shot-ratio": project.imageRatio } as CSSProperties}
       >
-        <div className="absolute inset-3 sm:inset-5 md:inset-[6%]">
-          <div className="shot-frame" style={{ viewTransitionName: `project-${project.slug}` }}>
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              fill
-              preload={preload}
-              sizes={large ? "(min-width: 1408px) 1310px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
-              className="object-cover object-top"
-            />
-          </div>
+        <div className="shot-frame">
+          <Image
+            src={project.image}
+            alt={project.imageAlt}
+            fill
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : "auto"}
+            sizes={large ? "(min-width: 1408px) 1200px, 92vw" : "(min-width: 768px) 44vw, 88vw"}
+            className="object-cover object-top"
+          />
         </div>
-        <span className="absolute bottom-4 right-4 hidden translate-y-2 items-center gap-2 rounded-full bg-paper px-4 py-2 text-[0.8125rem] font-medium opacity-0 transition-[opacity,translate] duration-500 ease-[var(--ease-soft)] group-hover:translate-y-0 group-hover:opacity-100 md:inline-flex">
-          View project <ArrowRight className="h-3.5 w-3.5" />
-        </span>
       </div>
 
-      <div className="mt-5 flex items-start justify-between gap-6">
-        <div>
-          <p className="meta">
-            {String(index + 1).padStart(2, "0")} · {project.category}
-          </p>
-          <h3 className={`title mt-2 ${large ? "text-2xl md:text-[2rem]" : "text-xl md:text-2xl"}`}>
-            {project.client}
-          </h3>
-          <p className="mt-1.5 max-w-xl text-muted">{project.summary}</p>
-        </div>
-      </div>
-    </TransitionLink>
+      <p className="meta mt-5">{project.category}</p>
+      <Heading className={`title mt-1.5 ${large ? "text-2xl md:text-[2rem]" : "text-xl md:text-2xl"}`}>
+        <span className="hover-link">{project.title}</span>
+      </Heading>
+      <p className="mt-2 max-w-xl text-muted">{project.summary}</p>
+    </Link>
   );
 }

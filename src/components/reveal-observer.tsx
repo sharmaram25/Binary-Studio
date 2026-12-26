@@ -28,7 +28,8 @@ export function RevealObserver() {
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.01 },
+      // Starts just before the element arrives, so nobody scrolls into blank space.
+      { rootMargin: "0px 0px 10% 0px" },
     );
 
     pending.forEach((el) => observer.observe(el));

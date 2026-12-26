@@ -6,12 +6,14 @@ export type Enquiry = {
   company: string;
   projectType: string;
   timeline: string;
+  budget: string;
   message: string;
 };
 
 export type SubmitResult = { ok: true; via: "netlify" | "formsubmit" } | { ok: false; reason: string };
 
-const NETLIFY_FORM = "project-enquiry";
+/** Must match the form in public/__forms.html, which Netlify reads at deploy time. */
+export const FORM_NAME = "project-enquiry";
 const NETLIFY_ENDPOINT = "/__forms.html";
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${site.email}`;
 
@@ -27,7 +29,7 @@ async function withTimeout(input: RequestInfo, init: RequestInit, ms = 12000) {
 
 /** Netlify Forms: only available on the deployed Netlify site with form detection on. */
 async function viaNetlify(enquiry: Enquiry) {
-  const body = new URLSearchParams({ "form-name": NETLIFY_FORM, ...enquiry });
+  const body = new URLSearchParams({ "form-name": FORM_NAME, ...enquiry });
   const response = await withTimeout(NETLIFY_ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -53,6 +55,7 @@ async function viaFormSubmit(enquiry: Enquiry) {
       Company: enquiry.company || "-",
       "Project type": enquiry.projectType || "-",
       Timeline: enquiry.timeline || "-",
+      Budget: enquiry.budget || "-",
       Message: enquiry.message,
     }),
   });

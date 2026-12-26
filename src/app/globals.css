@@ -7,7 +7,7 @@
   --color-ink: #121211;
   --color-ink-soft: #2b2b29;
   --color-muted: #5f5e59;
-  --color-faint: #8e8c86;
+  --color-faint: #75736d;
   --color-line: rgb(18 18 17 / 0.11);
   --color-line-strong: rgb(18 18 17 / 0.24);
   --color-signal: #c2410c;
@@ -18,32 +18,19 @@
   --color-night-muted: #a19f98;
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
   --font-display: var(--font-archivo), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-swift: cubic-bezier(0.65, 0, 0.35, 1);
-
-  --animate-fade-up: fade-up 0.9s var(--ease-soft) both;
-  --animate-fade-in: fade-in 0.9s var(--ease-soft) both;
+  --animate-fade-up: fade-up 0.3s var(--ease-soft) both;
 
   @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(8px);
     }
     to {
       opacity: 1;
       transform: none;
-    }
-  }
-
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
     }
   }
 }
@@ -56,11 +43,12 @@
     color-scheme: light;
     -webkit-tap-highlight-color: transparent;
     --gutter: clamp(1.25rem, 4vw, 3rem);
-    --section: clamp(5.5rem, 11vw, 10rem);
+    --section: clamp(4.5rem, 9vw, 8rem);
+    --header: 4.5rem;
   }
 
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 6.5rem;
     text-size-adjust: 100%;
   }
 
@@ -107,20 +95,6 @@
     outline-offset: 3px;
     border-radius: 3px;
   }
-
-  /* Lenis */
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-
-  .lenis.lenis-stopped {
-    overflow: clip;
-  }
 }
 
 /* ============================================================
@@ -143,15 +117,13 @@
   .display {
     font-family: var(--font-display);
     font-weight: 700;
-    font-stretch: 112%;
-    letter-spacing: -0.04em;
-    line-height: 0.92;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
   }
 
   .heading {
     font-family: var(--font-display);
     font-weight: 650;
-    font-stretch: 108%;
     letter-spacing: -0.035em;
     line-height: 1;
   }
@@ -159,21 +131,20 @@
   .title {
     font-family: var(--font-display);
     font-weight: 600;
-    font-stretch: 104%;
     letter-spacing: -0.02em;
     line-height: 1.15;
   }
 
   .text-hero {
-    font-size: clamp(3rem, 9.4vw, 9.75rem);
+    font-size: clamp(2.875rem, 8vw, 8rem);
   }
 
   .text-h1 {
-    font-size: clamp(2.75rem, 7.2vw, 7rem);
+    font-size: clamp(2.5rem, 6vw, 5.75rem);
   }
 
   .text-h2 {
-    font-size: clamp(2.25rem, 4.8vw, 4.5rem);
+    font-size: clamp(2rem, 4.2vw, 3.75rem);
   }
 
   .text-h3 {
@@ -184,11 +155,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
     font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--color-muted);
   }
 
@@ -212,30 +180,9 @@
   }
 
   .meta {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.03em;
+    font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
     color: var(--color-muted);
-  }
-
-  /* Hero headline: each line slides up from behind a mask. */
-  .mask-line {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
-  }
-
-  .mask-line > span {
-    display: block;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .mask-line > span {
-      animation: line-up 1.1s var(--ease-soft) both;
-      animation-delay: calc(var(--line, 0) * 90ms + 60ms);
-    }
   }
 
   /* ---- Buttons ---- */
@@ -256,8 +203,8 @@
     line-height: 1;
     white-space: nowrap;
     transition:
-      color 450ms var(--ease-soft),
-      border-color 450ms var(--ease-soft),
+      color 200ms var(--ease-soft),
+      border-color 200ms var(--ease-soft),
       transform 160ms var(--ease-soft);
   }
 
@@ -269,7 +216,7 @@
     z-index: -1;
     border-radius: inherit;
     transform: translateY(101%);
-    transition: transform 550ms var(--ease-soft);
+    transition: transform 300ms var(--ease-soft);
   }
 
   .btn:active {
@@ -278,7 +225,7 @@
 
   .btn svg {
     flex: none;
-    transition: transform 450ms var(--ease-soft);
+    transition: transform 200ms var(--ease-soft);
   }
 
   .btn-primary {
@@ -380,7 +327,7 @@
 
   .roll > span {
     display: block;
-    transition: transform 550ms var(--ease-soft);
+    transition: transform 300ms var(--ease-soft);
   }
 
   .roll::after {
@@ -388,7 +335,7 @@
     content: attr(data-text) / "";
     position: absolute;
     inset: 100% 0 auto;
-    transition: transform 550ms var(--ease-soft);
+    transition: transform 300ms var(--ease-soft);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -405,7 +352,7 @@
     background-position: 0 100%;
     background-repeat: no-repeat;
     padding-bottom: 2px;
-    transition: background-size 500ms var(--ease-soft);
+    transition: background-size 250ms var(--ease-soft);
   }
 
   .text-link:hover {
@@ -419,7 +366,7 @@
     background-position: 100% 100%;
     background-repeat: no-repeat;
     padding-bottom: 2px;
-    transition: background-size 500ms var(--ease-soft);
+    transition: background-size 250ms var(--ease-soft);
   }
 
   .hover-link:hover,
@@ -437,22 +384,23 @@
     isolation: isolate;
   }
 
+  /* The frame keeps the screenshot's own proportions, so nothing is cropped. */
   .shot-frame {
     position: relative;
-    height: 100%;
     width: 100%;
+    aspect-ratio: var(--shot-ratio, 16 / 9);
     overflow: hidden;
     border-radius: 0.4rem;
     box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.55);
   }
 
   .shot-frame img {
-    transition: transform 1.2s var(--ease-soft);
+    transition: transform 500ms var(--ease-soft);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .group:hover .shot-frame img {
-      transform: scale(1.035);
+      transform: scale(1.02);
     }
   }
 
@@ -466,7 +414,7 @@
 
   .field-hint {
     font-weight: 400;
-    color: var(--color-faint);
+    color: var(--color-muted);
   }
 
   .field {
@@ -513,18 +461,10 @@
     resize: vertical;
   }
 
-  select.field {
-    padding-right: 2.75rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 12 12'%3E%3Cpath stroke='%23121211' stroke-width='1.5' d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1.1rem center;
-  }
-
   .field-error {
     margin-top: 0.5rem;
     font-size: 0.8125rem;
     color: #b42318;
-    animation: fade-up 0.4s var(--ease-soft) both;
   }
 
   /* ---- FAQ ---- */
@@ -538,7 +478,7 @@
   }
 
   .faq-icon {
-    transition: transform 500ms var(--ease-soft);
+    transition: transform 250ms var(--ease-soft);
   }
 
   .faq[open] .faq-icon {
@@ -555,143 +495,15 @@
       overflow: clip;
       opacity: 0;
       transition:
-        height 500ms var(--ease-soft),
-        opacity 500ms var(--ease-soft),
-        content-visibility 500ms allow-discrete;
+        height 250ms var(--ease-soft),
+        opacity 250ms var(--ease-soft),
+        content-visibility 250ms allow-discrete;
     }
 
     .faq[open]::details-content {
       height: auto;
       opacity: 1;
     }
-  }
-
-  /* ---- Success check ---- */
-  .draw-circle {
-    stroke-dasharray: 189;
-    stroke-dashoffset: 189;
-    transform: rotate(-90deg);
-    transform-origin: center;
-    animation: draw 0.9s var(--ease-soft) 0.1s forwards;
-  }
-
-  .draw-check {
-    stroke-dasharray: 40;
-    stroke-dashoffset: 40;
-    animation: draw 0.6s var(--ease-soft) 0.7s forwards;
-  }
-
-  /* ---- Scroll-linked word highlight (founder quote) ---- */
-  .word-reveal .w {
-    opacity: clamp(0.16, calc((var(--p, 1) * (var(--n) + 6) - var(--i))), 1);
-    transition: opacity 200ms linear;
-  }
-}
-
-/* ============================================================
-   Scroll-driven effects (progressive enhancement)
-   ============================================================ */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    /* Showcase frame opens up as it enters the viewport. */
-    .scroll-expand {
-      animation: expand linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 45%;
-    }
-
-    /* Gentle parallax on large images. */
-    .scroll-parallax {
-      animation: parallax linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
-
-    /* Progress rail in the process section. */
-    .scroll-rail {
-      transform-origin: left;
-      animation: rail linear both;
-      animation-timeline: view();
-      animation-range: entry 60% cover 60%;
-    }
-  }
-
-  /* Process steps share the rail's timeline, so step n lights up as the rail
-     reaches it. Desktop only: on phones the steps stack and the rail is hidden. */
-  @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
-    .process {
-      timeline-scope: --process;
-    }
-
-    .process-track {
-      view-timeline-name: --process;
-    }
-
-    .process .scroll-rail {
-      animation-timeline: --process;
-      animation-range: cover 12% cover 52%;
-    }
-
-    .process-step {
-      animation: step-on linear both;
-      animation-timeline: --process;
-      animation-range: cover calc(12% + var(--i, 0) * 10%) cover calc(20% + var(--i, 0) * 10%);
-    }
-  }
-}
-
-@keyframes step-on {
-  from {
-    opacity: 0.3;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes expand {
-  from {
-    clip-path: inset(6% 7% round 1.5rem);
-    transform: scale(0.97);
-  }
-  to {
-    clip-path: inset(0 0 round 0.75rem);
-    transform: none;
-  }
-}
-
-@keyframes parallax {
-  from {
-    transform: translateY(-6%) scale(1.12);
-  }
-  to {
-    transform: translateY(6%) scale(1.12);
-  }
-}
-
-@keyframes rail {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes line-up {
-  from {
-    transform: translateY(105%);
-  }
-  to {
-    transform: none;
   }
 }
 
@@ -703,15 +515,14 @@
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal]:not([data-revealed]) {
     opacity: 0;
-    transform: translateY(28px);
-    animation: reveal-failsafe 0.01s linear 3s forwards;
+    transform: translateY(12px);
+    animation: reveal-failsafe 0.01s linear 1.5s forwards;
   }
 
   .js [data-reveal] {
     transition:
-      opacity 1s var(--ease-soft),
-      transform 1.1s var(--ease-soft);
-    transition-delay: var(--reveal-delay, 0ms);
+      opacity 400ms var(--ease-soft),
+      transform 400ms var(--ease-soft);
   }
 }
 
@@ -722,48 +533,6 @@
   }
 }
 
-/* ============================================================
-   Page transitions (View Transitions API)
-   ============================================================ */
-@media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root) {
-    animation: vt-out 420ms var(--ease-swift) both;
-  }
-
-  ::view-transition-new(root) {
-    animation: vt-in 700ms var(--ease-soft) 120ms both;
-  }
-
-  ::view-transition-group(site-header) {
-    animation: none;
-  }
-
-  ::view-transition-group(*) {
-    animation-duration: 800ms;
-    animation-timing-function: var(--ease-soft);
-  }
-
-  ::view-transition-image-pair(*) {
-    isolation: auto;
-  }
-}
-
-@keyframes vt-out {
-  to {
-    opacity: 0;
-    transform: translateY(-12px);
-    filter: blur(4px);
-  }
-}
-
-@keyframes vt-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-    filter: blur(4px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -771,11 +540,5 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
   }
 }

@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/work/", priority: 0.9 },
     { path: "/capabilities/", priority: 0.8 },
     { path: "/contact/", priority: 0.8 },
+    { path: "/privacy/", priority: 0.2 },
   ];
 
   return [

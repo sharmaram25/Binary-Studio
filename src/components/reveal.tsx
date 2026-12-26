@@ -1,9 +1,8 @@
-import type { CSSProperties, ElementType, ReactNode } from "react";
+import type { ElementType, ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
   as?: ElementType;
-  delay?: number;
   className?: string;
   id?: string;
 };
@@ -11,12 +10,11 @@ type RevealProps = {
 /**
  * Fades an element in as it scrolls into view. Visible by default; see
  * the `[data-reveal]` rules in globals.css and <RevealObserver />.
+ * For content below the fold only: anything visible on load should paint at once.
  */
-export function Reveal({ children, as: Tag = "div", delay = 0, className, id }: RevealProps) {
-  const style = delay ? ({ "--reveal-delay": `${delay}ms` } as CSSProperties) : undefined;
-
+export function Reveal({ children, as: Tag = "div", className, id }: RevealProps) {
   return (
-    <Tag id={id} data-reveal="" className={className} style={style}>
+    <Tag id={id} data-reveal="" className={className}>
       {children}
     </Tag>
   );

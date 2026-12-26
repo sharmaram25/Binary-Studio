@@ -1,31 +1,18 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { LogoMark } from "@/components/brand/logo";
-import { TransitionLink } from "@/components/motion/transition-link";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { isActive } from "@/components/nav/active";
 import { EmailText } from "@/components/ui/email-text";
 import { ArrowRight } from "@/components/ui/icons";
-import { navLinks, site } from "@/lib/site";
+import { navLinks, primaryCta, site } from "@/lib/site";
 
 const links = [{ href: "/", label: "Home" }, ...navLinks];
 
-function currentLabel(pathname: string) {
-  const path = pathname.replace(/\/$/, "") || "/";
-  if (path === "/") return "Home";
-  if (path.startsWith("/work/")) return "Case study";
-  return navLinks.find((link) => path === link.href)?.label ?? "Menu";
-}
-
-function isActive(pathname: string, href: string) {
-  const path = pathname.replace(/\/$/, "") || "/";
-  if (href === "/") return path === "/";
-  return path === href || path.startsWith(`${href}/`);
-}
-
 /**
- * Mobile navigation: a floating island at the bottom of the screen, within
- * thumb reach. Tapping it morphs the island into a full menu card.
+ * Mobile navigation: a floating bar at the bottom of the screen, within thumb
+ * reach, with the menu on one side and the main action on the other.
  */
 export function MobileDock() {
   const pathname = usePathname();
@@ -34,12 +21,13 @@ export function MobileDock() {
   const [typing, setTyping] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
+  // The form is already on screen here, so the dock shrinks to just the menu.
+  const showCta = !isActive(pathname, primaryCta.href);
 
   // Step aside while the on-screen keyboard is up.
   useEffect(() => {
     const isField = (el: EventTarget | null) =>
-      el instanceof HTMLElement && el.matches("input, textarea, select, [contenteditable]");
+      el instanceof HTMLElement && el.matches("input:not([type=checkbox], [type=radio]), textarea");
     const onIn = (e: FocusEvent) => isField(e.target) && setTyping(true);
     const onOut = (e: FocusEvent) => isField(e.target) && setTyping(false);
     document.addEventListener("focusin", onIn);
@@ -50,166 +38,124 @@ export function MobileDock() {
     };
   }, []);
 
+  const close = () => setOpenOn(null);
+  const closeAndRefocus = () => {
+    close();
+    requestAnimationFrame(() => buttonRef.current?.focus());
+  };
+
   useEffect(() => {
     if (!open) return;
-    // Warm every destination while the menu is up, so a tap navigates instantly.
-    links.forEach((link) => router.prefetch(link.href));
     const root = document.documentElement;
     root.style.overflow = "hidden";
-    const focusTimer = window.setTimeout(
-      () => panelRef.current?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true }),
-      350,
-    );
+    panelRef.current?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpenOn(null);
-        requestAnimationFrame(() => buttonRef.current?.focus());
-      }
+      if (event.key !== "Escape") return;
+      setOpenOn(null);
+      requestAnimationFrame(() => buttonRef.current?.focus());
     };
     document.addEventListener("keydown", onKey);
     return () => {
-      window.clearTimeout(focusTimer);
       root.style.overflow = "";
       document.removeEventListener("keydown", onKey);
     };
-  }, [open, router]);
-
-  const close = () => setOpenOn(null);
-
-  /*
-   * Menu links: navigate immediately, without a view transition. The page
-   * swaps underneath the blurred backdrop while the dock collapses and the
-   * blur fades out, so the change is already masked. A view transition here
-   * would freeze the open menu in its snapshot and add a second fade on top.
-   */
-  function navigateFromMenu(event: MouseEvent<HTMLAnchorElement>, href: string) {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    close();
-    const path = pathname.replace(/\/$/, "") || "/";
-    if (path !== href) router.push(href);
-  }
+  }, [open]);
 
   return (
-    <div className="md:hidden">
-      {/* Backdrop */}
+    <nav aria-label="Main" className="md:hidden">
       <div
         aria-hidden
         onClick={close}
-        className={`fixed inset-0 z-40 bg-ink/25 backdrop-blur-[6px] transition-opacity duration-500 ${
+        className={`fixed inset-0 z-40 bg-ink/40 transition-opacity duration-200 ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
 
+      {/* Closed: the bar */}
       <div
-        className={`fixed left-1/2 z-50 -translate-x-1/2 overflow-hidden bg-ink text-paper shadow-[0_24px_60px_-20px_rgb(0_0_0/0.55)] transition-[width,height,border-radius,transform,opacity] ${open ? "duration-[650ms]" : "duration-[380ms]"} ease-[var(--ease-soft)] [view-transition-name:site-dock] ${
-          open
-            ? "h-[min(35rem,calc(100dvh-2rem))] w-[calc(100vw-1.25rem)] rounded-[1.75rem]"
-            : "h-14 w-[13.5rem] rounded-[1.75rem]"
-        } ${typing && !open ? "translate-y-[calc(100%+2rem)] opacity-0" : ""}`}
+        inert={open}
+        className={`fixed left-1/2 z-50 flex h-15 -translate-x-1/2 items-center gap-1 rounded-full bg-ink p-1.5 text-paper shadow-[0_16px_40px_-16px_rgb(0_0_0/0.55)] transition-[translate,opacity] duration-200 ease-[var(--ease-soft)] ${
+          open || typing ? "pointer-events-none translate-y-6 opacity-0" : ""
+        }`}
         style={{ bottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
       >
-        {/* Closed: the island */}
         <button
           ref={buttonRef}
           type="button"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={`Open menu. Current page: ${currentLabel(pathname)}`}
-          inert={open}
           onClick={() => setOpenOn(pathname)}
-          className={`absolute inset-x-0 bottom-0 flex h-14 items-center justify-between pl-4 pr-2 transition-opacity duration-300 ${
-            open ? "opacity-0" : "opacity-100 delay-200"
-          }`}
+          className="flex h-12 items-center gap-3 rounded-full px-5 text-[0.9375rem] font-medium active:bg-paper/10"
         >
-          <span className="flex items-center gap-2.5">
-            <LogoMark className="h-6 w-6" />
-            <span className="relative flex h-5 items-center overflow-hidden">
-              <span key={pathname} className="text-[0.9375rem] font-medium motion-safe:animate-fade-up">
-                {currentLabel(pathname)}
-              </span>
-            </span>
+          <span aria-hidden className="flex w-4 flex-col gap-[5px]">
+            <span className="h-[1.5px] w-full rounded bg-current" />
+            <span className="h-[1.5px] w-full rounded bg-current" />
           </span>
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-paper/10">
-            <span aria-hidden className="flex w-4 flex-col gap-[5px]">
-              <span className="h-[1.5px] w-full rounded bg-current" />
-              <span className="h-[1.5px] w-2/3 self-end rounded bg-current" />
-            </span>
-          </span>
+          Menu
         </button>
-
-        {/* Open: the menu card */}
-        <div
-          id="mobile-menu"
-          ref={panelRef}
-          inert={!open}
-          aria-hidden={!open}
-          className={`absolute bottom-0 left-0 flex h-[min(35rem,calc(100dvh-2rem))] w-[calc(100vw-1.25rem)] flex-col p-5 transition-opacity duration-300 ${
-            open ? "opacity-100 delay-150" : "opacity-0"
-          }`}
-        >
-          <div className="flex items-center justify-between">
-            <span className="meta !text-night-muted">Navigate</span>
-            <button
-              type="button"
-              onClick={() => {
-                close();
-                requestAnimationFrame(() => buttonRef.current?.focus());
-              }}
-              className="grid h-10 w-10 place-items-center rounded-full bg-paper/10"
-              aria-label="Close menu"
-            >
-              <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-                <path d="m4 4 8 8M12 4l-8 8" />
-              </svg>
-            </button>
-          </div>
-
-          <nav aria-label="Mobile" className="mt-4 flex-1">
-            <ul>
-              {links.map((link, i) => {
-                const active = isActive(pathname, link.href);
-                return (
-                  <li key={link.href} className="overflow-hidden border-b border-night-line">
-                    <TransitionLink
-                      href={link.href}
-                      onClick={(e) => navigateFromMenu(e, link.href)}
-                      aria-current={active ? "page" : undefined}
-                      className={`flex items-center justify-between py-4 transition-[transform,opacity] duration-700 ease-[var(--ease-soft)] ${
-                        open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-                      }`}
-                      style={{ transitionDelay: open ? `${180 + i * 55}ms` : "0ms" }}
-                    >
-                      <span className="flex items-baseline gap-4">
-                        <span className="meta !text-night-muted">0{i + 1}</span>
-                        <span className="heading text-[2.25rem]">{link.label}</span>
-                      </span>
-                      {active ? (
-                        <span aria-hidden className="h-2 w-2 rounded-full bg-signal-bright" />
-                      ) : (
-                        <ArrowRight className="h-4 w-4 text-night-muted" />
-                      )}
-                    </TransitionLink>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-
-          <div
-            className={`transition-[transform,opacity] duration-700 ease-[var(--ease-soft)] ${
-              open ? "translate-y-0 opacity-100 delay-500" : "translate-y-4 opacity-0"
-            }`}
+        {showCta && (
+          <Link
+            href={primaryCta.href}
+            className="flex h-12 items-center gap-2 whitespace-nowrap rounded-full bg-paper px-5 text-[0.9375rem] font-medium text-ink active:bg-paper/80"
           >
-            <a href={`mailto:${site.email}`} className="block text-[0.9375rem] text-night-muted">
-              <EmailText email={site.email} />
-            </a>
-            <TransitionLink href="/contact" onClick={(e) => navigateFromMenu(e, "/contact")} className="btn btn-light mt-4 w-full">
-              Start a project <ArrowRight />
-            </TransitionLink>
-          </div>
-        </div>
+            {primaryCta.label} <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        )}
       </div>
-    </div>
+
+      {/* Open: the menu card */}
+      <div
+        id="mobile-menu"
+        ref={panelRef}
+        inert={!open}
+        className={`fixed inset-x-2.5 z-50 max-h-[calc(100dvh-1.5rem)] origin-bottom overflow-y-auto rounded-[1.75rem] bg-ink p-5 text-paper transition-[translate,scale,opacity] duration-200 ease-[var(--ease-soft)] ${
+          open ? "opacity-100" : "pointer-events-none translate-y-4 scale-[0.98] opacity-0"
+        }`}
+        style={{ bottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+      >
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={closeAndRefocus}
+            className="grid h-11 w-11 place-items-center rounded-full bg-paper/10"
+            aria-label="Close menu"
+          >
+            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+              <path d="m4 4 8 8M12 4l-8 8" />
+            </svg>
+          </button>
+        </div>
+
+        <ul className="mt-2">
+          {links.map((link) => {
+            const active = isActive(pathname, link.href);
+            return (
+              <li key={link.href} className="border-b border-night-line">
+                <Link
+                  href={link.href}
+                  onClick={close}
+                  aria-current={active ? "page" : undefined}
+                  className="flex items-center justify-between py-4"
+                >
+                  <span className="heading text-[2rem]">{link.label}</span>
+                  {active ? (
+                    <span aria-hidden className="mr-1 h-2 w-2 rounded-full bg-signal-bright" />
+                  ) : (
+                    <ArrowRight className="h-4 w-4 text-night-muted" />
+                  )}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <a href={`mailto:${site.email}`} className="mt-6 block py-2 text-[0.9375rem] text-night-muted">
+          <EmailText email={site.email} />
+        </a>
+        <Link href={primaryCta.href} onClick={close} className="btn btn-light mt-2 w-full">
+          {primaryCta.label} <ArrowRight />
+        </Link>
+      </div>
+    </nav>
   );
 }

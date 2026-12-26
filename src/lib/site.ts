@@ -1,18 +1,22 @@
 export const site = {
   name: "Binary Studio",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://binary-studio.netlify.app",
-  tagline: "Websites and software, built properly.",
+  tagline: "Websites and software you can rely on.",
   description:
-    "Founder-led web design and development studio. Fast, custom websites, web apps and online stores, designed and built to a high standard. Reply within 24 hours.",
+    "Binary Studio designs and builds websites, online stores and web apps. Work directly with the engineer, with a fixed quote in writing before any work starts.",
   email: "studiobinary.dev@gmail.com",
   responseTime: "24 hours",
   founder: {
     name: "Ram Sharma",
+    initials: "RS",
     role: "Founder & lead engineer",
     linkedin: "https://www.linkedin.com/in/ram-sharma-20rs02/",
     portfolio: "https://portfolio-ram-sharma.netlify.app/",
   },
 } as const;
+
+/** The one action every page leads to. */
+export const primaryCta = { href: "/contact", label: "Get a quote" } as const;
 
 export const navLinks = [
   { href: "/work", label: "Work" },
@@ -23,8 +27,8 @@ export const navLinks = [
 export const stats = [
   { value: "20+", label: "Projects shipped" },
   { value: "15+", label: "Clients served" },
-  { value: "1–6", unit: "wks", label: "Typical build time" },
-  { value: "24", unit: "hrs", label: "Reply to every enquiry" },
+  { value: "1–6", unit: "weeks", label: "Typical build time" },
+  { value: "24", unit: "hours", label: "Longest wait for a reply" },
 ] as const;
 
 export function absoluteUrl(path = "/") {

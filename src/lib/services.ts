@@ -1,3 +1,16 @@
+/** What visitors can tick in the enquiry form. */
+export const projectTypes = [
+  "Website",
+  "Redesign",
+  "Online store",
+  "Web app",
+  "Mobile app",
+  "AI feature",
+  "Not sure yet",
+] as const;
+
+export type ProjectType = (typeof projectTypes)[number];
+
 export type Service = {
   slug: string;
   title: string;
@@ -5,33 +18,37 @@ export type Service = {
   summary: string;
   detail: string;
   includes: string[];
+  /** Options ticked in the enquiry form when a visitor asks for a quote on this service. */
+  projectTypes: ProjectType[];
 };
 
 export const services: Service[] = [
   {
     slug: "websites",
+    projectTypes: ["Website"],
     title: "Websites & brand sites",
     short: "Company sites, portfolios and landing pages.",
     summary:
-      "Company websites, portfolios and marketing sites that load fast, read well and turn the right visitors into enquiries.",
+      "Company sites, portfolios and landing pages that load fast, explain what you do and make it easy to get in touch.",
     detail:
-      "Your website is often the first impression a client has of you. We design it around what you sell and who you sell to, then build it to be fast on every device and simple for you to keep up to date.",
+      "Your website is often the first thing a client checks. We plan it around what you offer and who you want to reach, then build it to be fast on every device and simple for you to keep up to date.",
     includes: [
       "Content structure and copy guidance",
       "Custom design, no templates",
       "Responsive build, tuned for speed",
-      "Search engine basics done right",
+      "Search engine basics in place",
       "Analytics and contact forms wired up",
     ],
   },
   {
     slug: "web-apps",
+    projectTypes: ["Web app"],
     title: "Web apps & custom software",
     short: "Portals, dashboards and internal tools.",
     summary:
       "Dashboards, portals, booking systems and internal tools, built around how your team actually works.",
     detail:
-      "For when off-the-shelf software almost fits. We map the workflow with you, design the interface and build the front end, back end and database as one coherent system.",
+      "For when off-the-shelf software almost fits. We map the workflow with you, design the interface and build everything behind it as one system.",
     includes: [
       "Workflow mapping and technical planning",
       "Interface design for every role",
@@ -42,12 +59,13 @@ export const services: Service[] = [
   },
   {
     slug: "ecommerce",
+    projectTypes: ["Online store"],
     title: "Online stores",
-    short: "Storefronts that sell, especially on mobile.",
+    short: "Storefronts that make buying easy.",
     summary:
-      "Storefronts that present the product properly and make buying effortless, especially on mobile.",
+      "Storefronts that show the product at its best and make buying easy, especially on a phone.",
     detail:
-      "For brands where presentation drives sales. We concentrate on product pages, browsing and checkout: the moments where a store wins or loses the customer.",
+      "For brands where presentation drives sales. We concentrate on browsing, product pages and checkout, because that is where a store wins or loses the customer.",
     includes: [
       "Storefront design and product pages",
       "Catalogue and collection structure",
@@ -58,10 +76,11 @@ export const services: Service[] = [
   },
   {
     slug: "mobile-ai",
+    projectTypes: ["Mobile app", "AI feature"],
     title: "Mobile apps & AI features",
-    short: "Native apps and AI that saves real time.",
+    short: "Apps for phones, and AI that saves time.",
     summary:
-      "Native and cross-platform apps, plus practical AI: search, assistants and document processing that save real time.",
+      "Native and cross-platform apps, plus practical AI such as search, assistants and document processing.",
     detail:
       "We add AI where it saves measurable time or money, and build mobile apps when your customers genuinely need one in their pocket.",
     includes: [
