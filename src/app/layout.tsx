@@ -3,6 +3,7 @@ import "./globals.css";
 import { RevealObserver } from "@/components/reveal-observer";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { jsonLdScript } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { archivo, geist } from "./fonts";
 
@@ -113,19 +114,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${geist.variable} ${archivo.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        {/* Runs before paint so scroll reveals never flash. */}
-        <script
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-      </head>
       <body className="flex min-h-dvh flex-col">
+        {/* First in the body, so it runs before paint and scroll reveals never flash. These
+            scripts stay out of <head>: Netlify adds a comment there, which breaks hydration. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(jsonLd)} />
         <a
           href="#main"
           className="sr-only z-[60] rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-3"
