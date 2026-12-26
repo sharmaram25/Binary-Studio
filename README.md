@@ -12,7 +12,7 @@ npm run dev      # http://localhost:3000
 npm run build    # static export to ./out
 npm run lint
 npm run typecheck
-npm run images   # regenerate screenshots and social previews (Node 22.18+)
+npm run images   # regenerate photos, screenshots and social previews (Node 22.18+)
 ```
 
 ## Where things live
@@ -26,6 +26,7 @@ npm run images   # regenerate screenshots and social previews (Node 22.18+)
 | `src/lib/services.ts` | Services and the tools list |
 | `src/app/globals.css` | Design tokens (colours, fonts) and shared component styles |
 | `assets/work/` | Source screenshots (16:9, 1800px wide or more). The site serves resized copies from `public/work/` |
+| `assets/founder/portrait.jpg` | Founder photo. The site serves resized copies from `public/founder/`, including the avatar crop set in `scripts/images.mjs`. Remove location data before committing a new one |
 
 ### Adding a case study
 

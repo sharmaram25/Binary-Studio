@@ -8,8 +8,11 @@ export const site = {
   responseTime: "24 hours",
   founder: {
     name: "Ram Sharma",
-    initials: "RS",
     role: "Founder & lead engineer",
+    // Written to public/founder/ by scripts/images.mjs, which adds the width and extension.
+    portrait: "/founder/portrait",
+    portraitAlt: "Ram Sharma, smiling, in glasses and an open checked shirt",
+    avatar: "/founder/avatar",
     linkedin: "https://www.linkedin.com/in/ram-sharma-20rs02/",
     portfolio: "https://portfolio-ram-sharma.netlify.app/",
   },

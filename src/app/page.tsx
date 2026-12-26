@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CtaSection } from "@/components/cta-section";
 import { FaqList } from "@/components/faq-list";
@@ -12,7 +13,7 @@ import { faqs } from "@/lib/faqs";
 import { assurances, commitments, process } from "@/lib/how-we-work";
 import { projects } from "@/lib/projects";
 import { services } from "@/lib/services";
-import { primaryCta, stats } from "@/lib/site";
+import { primaryCta, site, stats } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -187,13 +188,21 @@ export default function HomePage() {
             <h2 id="founder-heading" className="heading text-h3">
               Who you’ll work with
             </h2>
+            <Image
+              src={site.founder.portrait}
+              alt={site.founder.portraitAlt}
+              width={1200}
+              height={1500}
+              sizes="(min-width: 1408px) 400px, (min-width: 768px) 30vw, 256px"
+              className="mt-8 aspect-[4/5] w-full max-w-64 rounded-[1.5rem] bg-line object-cover md:max-w-none"
+            />
           </Reveal>
-          <Reveal className="md:col-span-8">
+          <Reveal className="flex flex-col justify-between md:col-span-8">
             <blockquote className="title text-[clamp(1.5rem,2.8vw,2.5rem)] !leading-[1.25]">
               “When you hire Binary Studio, you work with me directly. I scope the project, I write
               the code and I answer your emails. Nothing ships until I’d put my name on it.”
             </blockquote>
-            <FounderCard className="mt-10 border-t border-line-strong pt-6" />
+            <FounderCard showPhoto={false} className="mt-10 border-t border-line-strong pt-6" />
           </Reveal>
         </div>
       </section>

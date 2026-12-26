@@ -92,6 +92,7 @@ const jsonLd = {
         "@type": "Person",
         name: site.founder.name,
         jobTitle: site.founder.role,
+        image: `${site.url}${site.founder.portrait}-1200.webp`,
         sameAs: [site.founder.linkedin, site.founder.portfolio],
       },
       sameAs: [site.founder.linkedin],

@@ -1,6 +1,7 @@
 // Generates every image the site serves from the sources in assets/.
 //   public/work/<slug>-<width>.webp   responsive project screenshots
 //   public/og/<slug>.jpg              social preview for each case study
+//   public/founder/*.webp             founder portrait and avatar
 //   src/app/*.png                     default social preview and touch icon
 // Run with: npm run images   (Node 22.18 or newer)
 import { mkdir, readdir } from "node:fs/promises";
@@ -71,6 +72,25 @@ await Promise.all(
       .toFile(`public/og/${project.slug}.jpg`);
   }),
 );
+
+await mkdir("public/founder", { recursive: true });
+const portrait = "assets/founder/portrait.jpg";
+// The avatar is a square around the face, in pixels of the portrait.
+const face = { left: 196, top: 69, width: 992, height: 992 };
+
+await Promise.all([
+  ...imageWidths.map((width) =>
+    sharp(portrait)
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality: 74, effort: 6 })
+      .toFile(`public/founder/portrait-${width}.webp`),
+  ),
+  sharp(portrait)
+    .extract(face)
+    .resize(imageWidths[0])
+    .webp({ quality: 74, effort: 6 })
+    .toFile(`public/founder/avatar-${imageWidths[0]}.webp`),
+]);
 
 const social = await sharp({ create: { width: 1200, height: 630, channels: 3, background: paper } })
   .composite([

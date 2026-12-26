@@ -1,21 +1,31 @@
+import Image from "next/image";
 import { ArrowUpRight, LinkedIn } from "@/components/ui/icons";
 import { site } from "@/lib/site";
 
 const iconLink =
   "grid h-11 w-11 place-items-center rounded-full border border-line-strong transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-paper";
 
+type FounderCardProps = {
+  className?: string;
+  /** Leave the photo out where the portrait is already in view. */
+  showPhoto?: boolean;
+};
+
 /** Name, role and public profiles of the person clients deal with. */
-export function FounderCard({ className = "" }: { className?: string }) {
+export function FounderCard({ className = "", showPhoto = true }: FounderCardProps) {
   const { founder } = site;
   return (
     <div className={`flex items-center justify-between gap-4 ${className}`}>
       <div className="flex items-center gap-4">
-        <span
-          aria-hidden
-          className="grid h-12 w-12 flex-none place-items-center rounded-full bg-ink font-medium text-paper"
-        >
-          {founder.initials}
-        </span>
+        {showPhoto && (
+          <Image
+            src={founder.avatar}
+            alt=""
+            width={64}
+            height={64}
+            className="h-16 w-16 flex-none rounded-full object-cover"
+          />
+        )}
         <div>
           <p className="font-medium">{founder.name}</p>
           <p className="text-sm text-muted">{founder.role}</p>
