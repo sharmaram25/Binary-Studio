@@ -10,7 +10,7 @@ import { pageMetadata, site } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Web Design Portfolio & Case Studies",
   description:
-    "Case studies of websites, web platforms and Android apps designed and built by Binary Studio, with the thinking behind each one and what was delivered.",
+    "Case studies of websites, web platforms, an online store and Android apps designed and built by Binary Studio, with the thinking behind each one.",
   path: "/work/",
 });
 
@@ -68,8 +68,8 @@ export default function WorkPage() {
             What you could get.
           </h2>
           <p className="lede md:col-span-5 md:col-start-8">
-            A platform demo and five apps of our own, to show the range and quality you can expect
-            from yours. The apps are free to download and try.
+            A platform demo, an online store and five apps of our own, to show the range and quality
+            you can expect from yours. The apps are free to download and try.
           </p>
         </Reveal>
 

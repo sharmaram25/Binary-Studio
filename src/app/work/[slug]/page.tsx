@@ -13,6 +13,13 @@ import { primaryCta, site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
+/** How a showcase project is described, so nobody mistakes it for client work. */
+const projectKinds = {
+  "own app": "Our own app, built in-house",
+  "own demo": "Our own demo, built in-house",
+  demo: "Demo with placeholder content",
+};
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -73,12 +80,13 @@ export default async function ProjectPage({ params }: Props) {
     }),
   };
 
-  const ownApp = project.showcase?.kind === "own app";
+  const kind = project.showcase?.kind;
+  const ownProject = kind === "own app" || kind === "own demo";
   const facts = project.showcase
     ? [
         { label: "Name", value: project.showcase.name },
         { label: "Runs on", value: project.showcase.platform },
-        { label: "Project", value: ownApp ? "Our own app, built in-house" : "Demo with placeholder content" },
+        { label: "Project", value: projectKinds[project.showcase.kind] },
       ]
     : [
         { label: "Client", value: project.client },
@@ -86,7 +94,7 @@ export default async function ProjectPage({ params }: Props) {
       ];
 
   const sections = [
-    { label: ownApp ? "The idea" : "The brief", body: project.brief },
+    { label: ownProject ? "The idea" : "The brief", body: project.brief },
     { label: "The challenge", body: project.challenge },
     { label: "Our approach", body: project.approach },
   ];
@@ -146,7 +154,7 @@ export default async function ProjectPage({ params }: Props) {
           ))}
 
           <Reveal className="grid gap-3 md:grid-cols-12">
-            <h2 className="title text-xl md:col-span-4 md:pt-3.5">{ownApp ? "What it does" : "What we delivered"}</h2>
+            <h2 className="title text-xl md:col-span-4 md:pt-3.5">{ownProject ? "What it does" : "What we delivered"}</h2>
             <ul className="border-b border-line md:col-span-8">
               {project.delivered.map((item) => (
                 <li key={item} className="flex gap-4 border-t border-line py-4 text-lg">
@@ -172,7 +180,7 @@ export default async function ProjectPage({ params }: Props) {
         </div>
 
         <Reveal className="mt-16 rounded-xl bg-night p-7 text-paper md:mt-24 md:p-14">
-          <h2 className="text-night-muted">{ownApp ? "What this means for you" : "The result"}</h2>
+          <h2 className="text-night-muted">{ownProject ? "What this means for you" : "The result"}</h2>
           <p className="heading mt-5 max-w-4xl text-[clamp(1.625rem,3.2vw,3rem)] !leading-[1.15]">{project.result}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href={primaryCta.href} className="btn btn-light">

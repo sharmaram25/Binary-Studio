@@ -41,7 +41,7 @@ Only set `link` when the site it points to works. Check these links now and then
 
 ### Adding to the showcase
 
-Entries with `showcase` instead of `client` appear under “What you could get”. They are demos or the studio's own apps, and the site labels them that way. Never present one as client work. For a phone app, save portrait screenshots with sample data to `assets/apps/<slug>/<screen>.webp`, list them under `screens` (cards show the first three), then run `npm run images`.
+Entries with `showcase` instead of `client` appear under “What you could get”. They are demos or the studio's own apps, and the site labels them that way. Never present one as client work. Set `kind` to `own app` or `own demo` for things the studio made itself, and `demo` for confidential client work shown under a placeholder name. For a phone app, save portrait screenshots with sample data to `assets/apps/<slug>/<screen>.webp`, list them under `screens` (cards show the first three), then run `npm run images`.
 
 ### App downloads
 

@@ -64,6 +64,7 @@ export const services: Service[] = [
   {
     slug: "ecommerce",
     projectTypes: ["Online store"],
+    example: { href: "/work/wiztech", label: "See a store demo" },
     title: "Online stores",
     short: "Storefronts that make buying easy.",
     summary:

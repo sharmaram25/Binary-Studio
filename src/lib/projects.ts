@@ -41,9 +41,12 @@ type PhoneScreens = {
 /** Work done for a client. */
 type ClientWork = { client: string; timeline: string; showcase?: undefined; download?: undefined };
 
-/** Shows what a client could get. Labelled as a demo or our own app, never as client work. */
+/**
+ * Shows what a client could get. Labelled as a demo or our own app, never as client work.
+ * "own demo" is one we made ourselves. "demo" is confidential client work under a placeholder name.
+ */
 type Showcase = {
-  showcase: { name: string; platform: string; kind: "own app" | "demo" };
+  showcase: { name: string; platform: string; kind: "own app" | "own demo" | "demo" };
   download?: AppDownload;
   client?: undefined;
   timeline?: undefined;
@@ -163,6 +166,37 @@ export const projects: Project[] = [
     ],
     result:
       "One coherent platform that is quicker to use day to day and presents the university as a single, credible institution.",
+  },
+  {
+    slug: "wiztech",
+    title: "An online store that changes colour with every product",
+    showcase: { name: "WizTech", platform: "Web, on any device", kind: "own demo" },
+    category: "Online store · Demo",
+    summary:
+      "A complete storefront with a shop, customer community, journal and staff area, made for phones first and just as sharp on a desktop.",
+    image: "/work/wiztech",
+    imageRatio: 16 / 9,
+    imageAlt: "WizTech home screen, with black headphones on a bright yellow page and a button to add them to the bag",
+    tone: "#664b86",
+    stack: ["React", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL"],
+    link: { href: "https://wiztech.sharmaram2504.workers.dev/", label: "Open the demo" },
+    note:
+      "WizTech is a made-up company, and its products, prices and reviews are invented. You can walk through the checkout, but it takes no payment and sends nothing.",
+    brief:
+      "Most online stores look like the same white grid. We wanted to show that a store can have a character of its own and still be quick and easy to buy from.",
+    challenge:
+      "Bold colour can get in the way of shopping. Text has to stay readable on every background, and search, the bag and the buy button have to stay within reach on a small screen.",
+    approach:
+      "Each product page takes its colour from the product’s photo, and the text switches between black and white to suit. One bar at the bottom of the screen holds the shop, search, bag and account, so shoppers never lose their place.",
+    delivered: [
+      "55 sample products with instant search, filters, sale prices and reviews",
+      "A bag that follows signed-in shoppers from phone to laptop",
+      "A demo checkout with Indian addresses, GST and a choice of UPI, card or cash",
+      "A staff area for products, stories, job openings and community posts",
+      "Settings that change the store’s name, logo, colour and currency",
+    ],
+    result:
+      "If you sell products, your store can look like your brand instead of a template, and your team can run it without calling a developer.",
   },
   {
     slug: "ivory-chess",
