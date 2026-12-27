@@ -179,7 +179,7 @@ export const projects: Project[] = [
     imageAlt: "WizTech home screen, with black headphones on a bright yellow page and a button to add them to the bag",
     tone: "#664b86",
     stack: ["React", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL"],
-    link: { href: "https://wiztech.sharmaram2504.workers.dev/", label: "Open the demo" },
+    link: { href: "https://wiztech.ram-sharma.workers.dev/", label: "Open the demo" },
     note:
       "WizTech is a made-up company, and its products, prices and reviews are invented. You can walk through the checkout, but it takes no payment and sends nothing.",
     brief:
