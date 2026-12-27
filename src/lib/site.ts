@@ -3,7 +3,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://binary-studio.netlify.app",
   tagline: "Websites and software you can rely on.",
   description:
-    "Binary Studio designs and builds websites, online stores, and web and mobile apps. Work directly with the engineer, with a fixed quote in writing before any work starts.",
+    "Binary Studio designs and builds websites, online stores, and web, mobile and Windows apps. Work directly with the engineer, with a fixed quote in writing before any work starts.",
   email: "studiobinary.dev@gmail.com",
   responseTime: "24 hours",
   founder: {

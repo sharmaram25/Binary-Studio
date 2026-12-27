@@ -5,6 +5,7 @@ export const projectTypes = [
   "Online store",
   "Web app",
   "Mobile app",
+  "Windows app",
   "AI feature",
   "Not sure yet",
 ] as const;
@@ -96,6 +97,23 @@ export const services: Service[] = [
       "Integration with your existing systems",
     ],
   },
+  {
+    slug: "windows-apps",
+    projectTypes: ["Windows app"],
+    example: { href: "/work/vault", label: "See a Windows app" },
+    title: "Windows apps",
+    short: "Software that runs on your own PCs.",
+    summary:
+      "Desktop software for your own PCs, for work that has to run offline or data you’d rather keep in-house.",
+    detail:
+      "Some work belongs on your own computers: sensitive records, tools used where the internet is unreliable, or anything that shouldn’t depend on someone else’s servers. We design the app around the job and deliver it ready to install.",
+    includes: [
+      "Native apps for Windows 10 and 11",
+      "Works with or without the internet",
+      "Encryption for sensitive data",
+      "Its own installer",
+    ],
+  },
 ];
 
 export const stack = [
@@ -106,6 +124,10 @@ export const stack = [
   {
     group: "Mobile",
     items: ["Kotlin", "Jetpack Compose", "SwiftUI", "React Native", "Flutter"],
+  },
+  {
+    group: "Windows",
+    items: ["C#", ".NET", "WPF"],
   },
   {
     group: "AI & data",

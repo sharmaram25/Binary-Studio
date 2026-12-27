@@ -76,6 +76,7 @@ const jsonLd = {
         "Next.js",
         "React",
         "Mobile app development",
+        "Windows app development",
         "AI integration",
       ],
       hasOfferCatalog: {
@@ -86,6 +87,7 @@ const jsonLd = {
           "Web app and custom software development",
           "Online store development",
           "Mobile app and AI feature development",
+          "Windows app development",
         ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
       },
       founder: {

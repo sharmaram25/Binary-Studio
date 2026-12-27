@@ -35,8 +35,8 @@ export default function HomePage() {
         <div className="mt-8 grid gap-10 md:mt-12 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <p className="lede max-w-xl">
-              We design and build websites, online stores, and web and mobile apps for businesses,
-              founders and professionals. You deal directly with the engineer who builds it.
+              We design and build websites, online stores, and web, mobile and Windows apps for
+              businesses, founders and professionals. You deal directly with the engineer who builds it.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={primaryCta.href} className="btn btn-primary">

@@ -15,7 +15,7 @@ import { pageMetadata, primaryCta, site } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Website & Web App Development Services",
   description:
-    "Website design and development, web apps, online stores, mobile apps and AI features. One accountable studio, and a fixed quote in writing before any work starts.",
+    "Website design and development, web apps, online stores, mobile and Windows apps, and AI. One accountable studio, and a fixed quote in writing before any work starts.",
   path: "/capabilities/",
 });
 
